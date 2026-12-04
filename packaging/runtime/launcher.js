@@ -195,6 +195,22 @@ function prepare(options = {}) {
         if (seeded.error) throw seeded.error;
         if (seeded.status !== 0) throw new Error(`${script} 执行失败，已停止启动`);
     }
+    const cnmSeedScript = path.join(APP_DIR, 'dist-scripts', 'scripts', 'seed-cnm-apk.js');
+    const cnmDataDir = path.join(APP_DIR, 'data', 'cnm');
+    const cnmMarker = path.join(dataDir, 'cnm-data-seeded');
+    const cnmDataVersion = '94db63c936a540c15bda906c5502ed3bcc14649b';
+    const currentCnmVersion = fs.existsSync(cnmMarker) ? fs.readFileSync(cnmMarker, 'utf8').trim() : '';
+    if (fs.existsSync(cnmSeedScript) && fs.existsSync(cnmDataDir) && currentCnmVersion !== cnmDataVersion) {
+        const seeded = spawnSync(process.execPath, [cnmSeedScript, cnmDataDir], {
+            cwd: APP_DIR,
+            env,
+            stdio: 'inherit',
+            windowsHide: true,
+        });
+        if (seeded.error) throw seeded.error;
+        if (seeded.status !== 0) throw new Error('seed-cnm-apk.js 执行失败，已停止启动');
+        fs.writeFileSync(cnmMarker, `${cnmDataVersion}\n`);
+    }
     return { dataDir, dbFile, env, version };
 }
 

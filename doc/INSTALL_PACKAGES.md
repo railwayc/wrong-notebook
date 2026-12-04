@@ -153,7 +153,15 @@ PDF 导入的浏览器端解析需要 pdfjs-dist 的 CMap 与标准字体数据�
 
 - `dist/bundle`：与其他安装包相同的服务端。
 - 安卓 Prisma 引擎：Prisma 不提供安卓版本，`build-android-prisma-engines.sh` 按项目安装的 Prisma 版本下载对应提交的 prisma-engines 源码，用 Android NDK（`ANDROID_NDK_HOME`）和 rustup 交叉编译查询引擎与迁移引擎，约需 15–30 分钟。输出目录默认 `dist/android-prisma-engines`，可用 `ANDROID_PRISMA_ENGINES_DIR` 指定。
-- `patchelf`（可用 `PATCHELF` 指定路径）和 `zip`。
+- `patchelf`（可用 `PATCHELF` 指定路径）、`zip` 和 `curl`。
+
+个人使用时，可以只给单机 APK 显式内置固定版本的 [cn-math-taxonomy](https://github.com/xiaoyang111222/cn-math-taxonomy) 知识点与题库（需先准备好 `dist/bundle`）：
+
+```bash
+node scripts/package/build.mjs android --mode standalone --flavor phone --with-cnm-data
+```
+
+构建会下载固定提交的数据，并在 APK 内的本地数据库预置知识点与分学段、学科的题库；默认 `bundle`、Docker 和其他安装包不包含该数据。更新 APK 时会为已有本地数据库补种一次。数据依 CC BY-NC 4.0 授权，仅供非商业使用；APK 服务端包内附来源、提交号、许可证和 AI 生成/未逐题审核说明。题目册次超出应用现有年级范围时按章节映射到高一至高三，原册次保留在题目材料中。
 
 单机版内置的 Node.js 取自 [Termux](https://termux.dev) 软件源的 `nodejs`（当前 26.x，依赖 libicu 79；`nodejs-lts` 24.22 仍依赖 libicu 78，与软件源已更新的 libicu 79.1 不兼容）及其依赖库（构建时按软件源索引校验 SHA256，可用 `TERMUX_MIRROR` 指定镜像）。安卓只允许执行 `nativeLibraryDir` 中的程序，因此 Node.js、依赖库和引擎都以 `lib*.so` 的形式放进 `jniLibs/arm64-v8a`，由 `scripts/package/android-runtime.mjs` 改名并用 patchelf 改写依赖；服务端打包为 `assets/server.zip`，首次启动时解压。各组件的许可证随 APK 放在 `assets/licenses/`。网页端按需加载的 HEIC/HEIF 转换组件（heic-to 及其包含的 libheif、libde265）的第三方说明与许可证位于 `public/third-party-licenses/heic-to/`，随服务端 `public/` 目录进入 Docker 镜像、npm 包、桌面版、飞牛OS 安装包和单机版的 `server.zip`。
 

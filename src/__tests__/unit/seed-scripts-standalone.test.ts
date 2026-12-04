@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = resolve(__dirname, '../../..');
-const ENTRIES = ['scripts/seed-chinese-primary.ts', 'scripts/rebuild-system-tags.ts'];
+const ENTRIES = ['scripts/seed-chinese-primary.ts', 'scripts/rebuild-system-tags.ts', 'scripts/seed-cnm-apk.ts'];
 const IMPORT_PATTERN = /^\s*(?:import|export)\s+(?:type\s+)?(?:[^'"]*?from\s+)?['"]([^'"]+)['"]/gm;
 
 function resolveRelative(from: string, spec: string): string | null {

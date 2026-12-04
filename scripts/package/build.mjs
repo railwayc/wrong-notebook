@@ -10,7 +10,7 @@
  *   node scripts/package/build.mjs synology                打包群晖 SPK（Docker 套件，无需 bundle；安装时在线拉取镜像）
  *   node scripts/package/build.mjs synology --arch x86_64 --image <镜像.tar.gz>   内置镜像的群晖 SPK（arch 取 x86_64 或 arm64，qnap 同）
  *   node scripts/package/build.mjs qnap                    打包威联通 QPKG（Docker 套件，需要 QDK qbuild）
- *   node scripts/package/build.mjs android [--mode standalone|client] [--flavor phone|tablet]
+ *   node scripts/package/build.mjs android [--mode standalone|client] [--flavor phone|tablet] [--with-cnm-data]
  *                                                          打包安卓 APK（需要 Android SDK 和 Gradle）：单机版内置服务端，
  *                                                          需先构建 dist/bundle 和安卓 Prisma 引擎；客户端版连接已部署的服务器
  *
@@ -44,6 +44,7 @@ function parseFlags(args) {
         const m = /^--(version|arch|flavor|mode|image)(?:=(.*))?$/.exec(args[i]);
         if (m) out[m[1]] = m[2] ?? args[++i];
         else if (args[i] === '--skip-build') out.skipBuild = true;
+        else if (args[i] === '--with-cnm-data') out.withCnmData = true;
         else out._.push(args[i]);
     }
     return out;
@@ -99,12 +100,87 @@ function buildSeedDatabase() {
     const scriptsOut = path.join(WORK, 'dist-scripts');
     const env = { DATABASE_URL: `file:${seedDb.split(path.sep).join('/')}` };
     runNodeBin('typescript/bin/tsc', [
-        'scripts/rebuild-system-tags.ts', 'scripts/seed-chinese-primary.ts', 'scripts/seed-university-grades.ts', '--outDir', scriptsOut,
+        'scripts/rebuild-system-tags.ts', 'scripts/seed-chinese-primary.ts', 'scripts/seed-university-grades.ts',
+        '--outDir', scriptsOut,
         '--esModuleInterop', '--resolveJsonModule', '--skipLibCheck', '--module', 'commonjs', '--target', 'ES2022',
     ]);
     runNodeBin('prisma/build/index.js', ['migrate', 'deploy'], { env });
     run(process.execPath, ['scripts/seed-admin.js'], { env });
     run(process.execPath, [path.join(scriptsOut, 'scripts', 'rebuild-system-tags.js')], { env });
+    return seedDb;
+}
+
+const CNM_COMMIT = '94db63c936a540c15bda906c5502ed3bcc14649b';
+const CNM_FILE_HASHES = {
+    'topics.json': '0d3db480e10d732f96836729c6e2fbdbb8d2fb9b19312353875571fffe3c9625',
+    'questions.json': '673fd8e3eb29937c2be42f629520bd3cc4f4e843dcde1615515e8419d726ae23',
+    LICENSE: '41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0',
+};
+
+function downloadCnmFile(name, destination) {
+    const urls = [
+        `https://cdn.jsdelivr.net/gh/xiaoyang111222/cn-math-taxonomy@${CNM_COMMIT}/${name}`,
+        `https://fastly.jsdelivr.net/gh/xiaoyang111222/cn-math-taxonomy@${CNM_COMMIT}/${name}`,
+        `https://gcore.jsdelivr.net/gh/xiaoyang111222/cn-math-taxonomy@${CNM_COMMIT}/${name}`,
+        `https://raw.githubusercontent.com/xiaoyang111222/cn-math-taxonomy/${CNM_COMMIT}/${name}`,
+    ];
+    for (const url of urls) {
+        log(`下载固定版本 CNM 数据：${name}（${new URL(url).host}）`);
+        const result = spawnSync('curl', ['-fL', '--max-time', '120', '--retry', '2', '--retry-all-errors', '--retry-delay', '1', url, '-o', destination], { stdio: 'inherit' });
+        if (result.status === 0 && fs.statSync(destination).size > 0) return;
+    }
+    throw new Error(`无法下载固定版本 CNM 文件 ${name}`);
+}
+
+function seedCnmData(seedDb, scriptsOut) {
+    const dataDir = path.join(WORK, 'cnm-data');
+    fs.mkdirSync(dataDir, { recursive: true });
+    for (const name of ['topics.json', 'questions.json']) {
+        const destination = path.join(dataDir, name);
+        if (process.env.CNM_DATA_DIR) fs.copyFileSync(path.join(process.env.CNM_DATA_DIR, name), destination);
+        else downloadCnmFile(`data/${name}`, destination);
+        const digest = crypto.createHash('sha256').update(fs.readFileSync(destination)).digest('hex');
+        if (digest !== CNM_FILE_HASHES[name]) throw new Error(`CNM ${name} SHA-256 校验失败：${digest}`);
+    }
+    const licenseFile = path.join(WORK, 'CNM-UPSTREAM-LICENSE.txt');
+    if (process.env.CNM_DATA_DIR && fs.existsSync(path.join(process.env.CNM_DATA_DIR, 'LICENSE'))) {
+        fs.copyFileSync(path.join(process.env.CNM_DATA_DIR, 'LICENSE'), licenseFile);
+    } else {
+        downloadCnmFile('LICENSE', licenseFile);
+    }
+    const licenseHash = crypto.createHash('sha256').update(fs.readFileSync(licenseFile)).digest('hex');
+    if (licenseHash !== CNM_FILE_HASHES.LICENSE) throw new Error(`CNM LICENSE SHA-256 校验失败：${licenseHash}`);
+    const licenseText = fs.readFileSync(licenseFile, 'utf8');
+    const notice = [
+        'CN-Math-Taxonomy 数据集',
+        '来源：https://github.com/xiaoyang111222/cn-math-taxonomy',
+        `固定提交：${CNM_COMMIT}`,
+        '许可证：Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)',
+        '作者：xiaoyang111222 及贡献者',
+        '题目与答案由 AI 生成，未经教师逐题审核。',
+        '',
+        licenseText,
+    ].join('\n');
+    fs.writeFileSync(path.join(WORK, 'CNM-DATA-NOTICE.txt'), notice);
+    run(process.execPath, [path.join(scriptsOut, 'scripts', 'seed-cnm-apk.js'), dataDir], {
+        env: { DATABASE_URL: `file:${seedDb.split(path.sep).join('/')}` },
+    });
+    return dataDir;
+}
+
+/** 个人 APK 从已构建的通用 bundle 种子库派生，避免改写 bundle 与本机开发数据库。 */
+function buildCnmSeedDatabase() {
+    log('基于 dist/bundle 生成个人版预置数据库');
+    const sourceDb = path.join(BUNDLE, 'prisma', 'seed.db');
+    if (!fs.existsSync(sourceDb)) throw new Error('dist/bundle/prisma/seed.db 不存在，请先构建 bundle');
+    const seedDb = path.join(WORK, 'seed-cnm.db');
+    const scriptsOut = path.join(WORK, 'dist-scripts');
+    fs.copyFileSync(sourceDb, seedDb);
+    runNodeBin('typescript/bin/tsc', [
+        'scripts/seed-cnm-apk.ts', '--outDir', scriptsOut,
+        '--esModuleInterop', '--resolveJsonModule', '--skipLibCheck', '--module', 'commonjs', '--target', 'ES2022',
+    ]);
+    seedCnmData(seedDb, scriptsOut);
     return seedDb;
 }
 
@@ -521,6 +597,9 @@ async function buildAndroid() {
     const modes = flags.mode ? [flags.mode] : ['standalone', 'client'];
     const flavors = flags.flavor ? [flags.flavor] : ['phone', 'tablet'];
     if (modes.some((mode) => !['standalone', 'client'].includes(mode))) throw new Error('--mode 只能是 standalone 或 client');
+    if (flags.withCnmData && (modes.length !== 1 || modes[0] !== 'standalone')) {
+        throw new Error('--with-cnm-data 只能与 --mode standalone 一起使用');
+    }
     if (flavors.some((flavor) => !['phone', 'tablet'].includes(flavor))) throw new Error('--flavor 只能是 phone 或 tablet');
     if (!process.env.ANDROID_HOME && !process.env.ANDROID_SDK_ROOT) {
         throw new Error('未设置 ANDROID_HOME，请安装 Android SDK（compileSdk 35）');
@@ -528,16 +607,39 @@ async function buildAndroid() {
     const project = path.join(PACKAGING, 'android');
     const runtimeDir = path.join(DIST, 'android-runtime');
     if (modes.includes('standalone')) {
-        requireBundle();
-        log('组装安卓单机版运行时');
-        await buildAndroidRuntime({
-            bundleDir: BUNDLE,
-            enginesDir: path.resolve(process.env.ANDROID_PRISMA_ENGINES_DIR || path.join(DIST, 'android-prisma-engines')),
-            outDir: runtimeDir,
-            workDir: path.join(WORK, 'android-runtime'),
-            version,
-            log,
-        });
+        if (flags.withCnmData) {
+            requireBundle();
+            rm(WORK);
+            fs.mkdirSync(WORK, { recursive: true });
+            runNodeBin('prisma/build/index.js', ['generate']);
+            const seedDb = buildCnmSeedDatabase();
+            const customBundle = path.join(WORK, 'bundle-cnm');
+            copy(BUNDLE, customBundle);
+            fs.copyFileSync(seedDb, path.join(customBundle, 'prisma', 'seed.db'));
+            copy(path.join(WORK, 'dist-scripts'), path.join(customBundle, 'dist-scripts'));
+            fs.copyFileSync(path.join(WORK, 'CNM-DATA-NOTICE.txt'), path.join(customBundle, 'CNM-DATA-NOTICE.txt'));
+            copy(path.join(WORK, 'cnm-data'), path.join(customBundle, 'data', 'cnm'));
+            log('组装仅供个人使用的 CNM 安卓单机版运行时');
+            await buildAndroidRuntime({
+                bundleDir: customBundle,
+                enginesDir: path.resolve(process.env.ANDROID_PRISMA_ENGINES_DIR || path.join(DIST, 'android-prisma-engines')),
+                outDir: runtimeDir,
+                workDir: path.join(WORK, 'android-runtime'),
+                version,
+                log,
+            });
+        } else {
+            requireBundle();
+            log('组装安卓单机版运行时');
+            await buildAndroidRuntime({
+                bundleDir: BUNDLE,
+                enginesDir: path.resolve(process.env.ANDROID_PRISMA_ENGINES_DIR || path.join(DIST, 'android-prisma-engines')),
+                outDir: runtimeDir,
+                workDir: path.join(WORK, 'android-runtime'),
+                version,
+                log,
+            });
+        }
     }
 
     const versionCode = androidVersionCode(version);

@@ -55,4 +55,13 @@ describe('package launcher', () => {
         const match = /files:\s*\[([^\]]+)\]/.exec(buildScript);
         expect(match?.[1]).toContain("'dist-scripts'");
     });
+
+    it('CNM 本地播种只在 APK opt-in 构建中打包，并支持已有数据库补种', () => {
+        const buildScript = fs.readFileSync(path.resolve(__dirname, '../../../scripts/package/build.mjs'), 'utf8');
+        const runtimeScript = fs.readFileSync(path.resolve(__dirname, '../../../packaging/runtime/launcher.js'), 'utf8');
+        expect(buildScript).toContain('--with-cnm-data');
+        expect(buildScript).toContain("copy(path.join(WORK, 'dist-scripts'), path.join(customBundle, 'dist-scripts'))");
+        expect(runtimeScript).toContain("'seed-cnm-apk.js'");
+        expect(runtimeScript).toContain('cnm-data-seeded');
+    });
 });

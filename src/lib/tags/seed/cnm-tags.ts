@@ -26,6 +26,7 @@ const SUBJECT_MAP: Record<string, string> = {
     history: "history",
     geography: "geography",
     morality: "politics", // 道德与法治
+    politics: "politics",
 };
 
 const topicSchema = z.object({

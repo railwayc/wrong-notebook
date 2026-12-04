@@ -11,6 +11,7 @@
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -137,9 +138,14 @@ function run(cmd, args, options = {}) {
 }
 
 async function download(url) {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`下载失败（HTTP ${response.status}）：${url}`);
-    return Buffer.from(await response.arrayBuffer());
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wrong-notebook-download-'));
+    const file = path.join(tempDir, 'download');
+    try {
+        run('curl', ['-fL', '--retry', '3', '--retry-all-errors', '--retry-delay', '1', '--max-time', '180', url, '-o', file]);
+        return fs.readFileSync(file);
+    } finally {
+        fs.rmSync(tempDir, { recursive: true, force: true });
+    }
 }
 
 /** 下载 nodejs 及依赖并解包到 workDir/termux，返回 Termux 前缀目录和软件包版本 */
@@ -244,6 +250,7 @@ export async function buildAndroidRuntime({ bundleDir, enginesDir, outDir, workD
         }
     }
     copyLicense(path.join(enginesDir, 'LICENSE'), licensesDir, 'prisma-engines-LICENSE.txt');
+    copyLicense(path.join(bundleDir, 'CNM-DATA-NOTICE.txt'), licensesDir, 'CNM-DATA-NOTICE.txt');
 
     // 服务端：去掉构建机平台的 Prisma 引擎，安卓上改用 jniLibs 中的引擎
     const serverDir = path.join(workDir, 'server');
