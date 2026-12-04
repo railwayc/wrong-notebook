@@ -89,6 +89,8 @@ final class LocalServer {
         env.put("WN_DATA", dataDir.getAbsolutePath());
         // 匿名遥测的部署形态
         env.put("WN_PLATFORM", "android");
+        // 单机 APK 默认不记录或外发匿名遥测。
+        env.put("TELEMETRY_DISABLED", "true");
         env.put("LD_LIBRARY_PATH", nativeDir);
         env.put("HOME", filesDir.getAbsolutePath());
         env.put("TMPDIR", tmpDir.getAbsolutePath());
