@@ -25,11 +25,16 @@ AI 设置、连接测试、模型列表与提示词设置只向管理员开放�
 | Kimi | API Key | 默认 `https://api.moonshot.cn/v1`；代码默认 `kimi-k3.1-pro` |
 | 千问 Qwen | API Key（推荐百炼 Token Plan，以 `sk-sp-` 开头） | 默认 Token Plan 地址 `https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`，按量付费的 Key 改填 `https://dashscope.aliyuncs.com/compatible-mode/v1`；代码默认 `qwen4-max` |
 | 阶跃星辰 StepFun | API Key（推荐 Step Plan 套餐） | 默认 Step Plan 地址 `https://api.stepfun.com/step_plan/v1`，按量付费改填 `https://api.stepfun.com/v1`，国际站 `https://api.stepfun.ai/v1`；代码默认 `step-5` |
+| 小米 MiMo | API Key | 默认 `https://api.xiaomimimo.com/v1`（Token Plan 改填控制台页面地址）；代码默认 `mimo-v2.6-pro` |
+| 腾讯混元（TokenHub） | API Key | 默认 `https://tokenhub.tencentmaas.com/v1`，国际站 `https://tokenhub-intl.tencentmaas.com/v1`；代码默认 `hy4` |
+| 百度千帆（ERNIE） | API Key | 默认 `https://qianfan.baidubce.com/v2`；代码默认 `ernie-5.1` |
 | 火山引擎 豆包 | API Key（按量付费；订阅套餐时选择对应的套餐渠道） | 默认 `https://ark.cn-beijing.volces.com/api/v3`，国际站 `https://ark.ap-southeast.bytepluses.com/api/v3`；代码默认 `doubao-seed-evolving` |
 | 火山引擎 Agent Plan | Agent Plan 专属 API Key | 默认 `https://ark.cn-beijing.volces.com/api/plan/v3`；代码默认 `doubao-seed-evolving`（也可填 `ark-code-latest`，使用方舟控制台「开通管理」中选择的模型）；套餐含豆包语音合成 |
 | 火山引擎 Coding Plan | 火山方舟 API Key | 默认 `https://ark.cn-beijing.volces.com/api/coding/v3`（改成 `/api/v3` 不计入套餐、按量计费）；代码默认 `doubao-seed-evolving`（也可填 `ark-code-latest`，使用方舟控制台「开通管理」中选择的模型）；套餐不含语音合成 |
 | 火山引擎（免费试用） | 火山方舟 API Key | 默认 `https://ark.cn-beijing.volces.com/api/v3`；使用新用户的[免费推理额度](https://www.volcengine.com/docs/82379/1399514)，开启「安心体验模式」后用完自动暂停，不产生费用 |
 | Ollama（本地） | API Key 填 `ollama`（本地服务要求非空但忽略内容），需支持图片输入的模型 | 默认 `http://localhost:11434/v1`；代码默认 `qwen3-vl:8b`。Docker 部署时填宿主机地址，并让 Ollama 监听局域网 |
+| xAI Grok | API Key | 默认 `https://api.x.ai/v1`；代码默认 `grok-4.7` |
+| OpenRouter | API Key | 默认 `https://openrouter.ai/api/v1`；代码默认 `openrouter/auto`（按请求自动路由或指定 `provider/model`） |
 | Anthropic 或兼容接口 | API Key、模型 | 默认 `https://api.anthropic.com`；代码默认 `claude-sonnet-5-5` |
 | Azure OpenAI | API Key、Endpoint、部署名称 | API 版本默认 `2024-02-15-preview`；模型字段用于显示 |
 | OpenAI 或兼容接口（Chat Completions） | API Key | 默认 `https://api.openai.com/v1`；代码默认 `gpt-6.2-sol` |
@@ -46,9 +51,9 @@ OpenAI 兼容服务的 Base URL 应包含其要求的 API 路径；Anthropic 兼
 
 ## 思考等级
 
-推理模型可在「设置 → AI 设置」的模型字段下方选择思考等级：低（更快、更省）、中（平衡）、高（更深入、更慢）。可选项按当前模型在服务商模型列表中反馈的能力显示，刷新模型列表会更新；已保存的等级会保留，「默认（未设置）」沿用服务商默认行为。
+推理模型可在「设置 → AI 设置」的模型字段下方选择思考等级；可选项按当前模型实际支持的档位（在 `关闭思考` / `极低` / `低` / `中` / `高` / `极高` / `最大` 中按服务商模型列表或模型规格筛选，例如 Gemini 4 支持 `极高`、GLM-5.4 / Kimi K3.1 支持 `低`/`高`/`最大`、Claude 4.6 及 5+ 支持 `极高`/`最大`）动态显示。刷新模型列表会更新可选项，已保存的等级会保留，「默认（未设置）」沿用服务商默认行为。
 
-各渠道按自己的接口格式发送：OpenAI / Compatible、Azure 与 Responses 使用 `reasoning_effort` / `reasoning.effort`，Anthropic 使用 `output_config.effort`，Gemini 2.5 使用 `thinkingBudget`，Gemini 3 起使用 `thinkingLevel`。连接测试与正常调用使用同一档位；思考耗时与 token 计入服务商额度。
+各渠道按自己的接口格式发送：OpenAI / Compatible、Azure 与 Responses 使用 `reasoning_effort` / `reasoning.effort`（OpenAI 与 xAI Grok 4+ 自动改用 `max_completion_tokens`；小米 MiMo 与美团 LongCat 官网使用 `thinking: { type: "enabled" | "disabled" }`；腾讯混元 TokenHub 关闭思考时使用 `no_think`），Anthropic 使用 `output_config.effort`（支持自适应思考的 Claude 模型同时附带 `thinking: { type: "adaptive" }`），Gemini 2.5 使用 `thinkingBudget`，Gemini 3 起使用 `thinkingLevel`。连接测试与正常调用使用同一档位；思考耗时与 token 计入服务商额度。
 
 ## MiniMax Code OAuth
 
@@ -107,7 +112,7 @@ MiniMax Code OAuth 用 MiniMax Code 账号登录后调用模型，不需要 API 
 
 ## 环境变量
 
-基础选择使用 `AI_PROVIDER`，默认 `minimax`，可选 `minimax`、`minimax-code`、`minimax-code-global`、`glm`、`deepseek`、`kimi`、`qwen`、`stepfun`、`volcengine`、`volcengine-agent`、`volcengine-coding`、`volcengine-free`、`siliconflow`、`siliconflow-global`、`ollama`、`anthropic`、`azure`、`openai`、`openai-responses`、`gemini`。
+基础选择使用 `AI_PROVIDER`，默认 `minimax`，可选 `minimax`、`minimax-code`、`minimax-code-global`、`glm`、`deepseek`、`kimi`、`qwen`、`stepfun`、`mimo`、`hunyuan`、`qianfan`、`volcengine`、`volcengine-agent`、`volcengine-coding`、`volcengine-free`、`siliconflow`、`siliconflow-global`、`ollama`、`xai`、`openrouter`、`anthropic`、`azure`、`openai`、`openai-responses`、`gemini`。
 
 | 提供商 | 配置项 |
 | --- | --- |
@@ -119,6 +124,9 @@ MiniMax Code OAuth 用 MiniMax Code 账号登录后调用模型，不需要 API 
 | Kimi | `KIMI_API_KEY`、`KIMI_BASE_URL`、`KIMI_MODEL` |
 | 千问 Qwen | `QWEN_API_KEY`、`QWEN_BASE_URL`、`QWEN_MODEL` |
 | 阶跃星辰 StepFun | `STEPFUN_API_KEY`、`STEPFUN_BASE_URL`、`STEPFUN_MODEL` |
+| 小米 MiMo | `MIMO_API_KEY`、`MIMO_BASE_URL`、`MIMO_MODEL` |
+| 腾讯混元（TokenHub） | `HUNYUAN_API_KEY`、`HUNYUAN_BASE_URL`、`HUNYUAN_MODEL` |
+| 百度千帆（ERNIE） | `QIANFAN_API_KEY`、`QIANFAN_BASE_URL`、`QIANFAN_MODEL` |
 | 火山引擎 豆包 | `VOLCENGINE_API_KEY`、`VOLCENGINE_BASE_URL`、`VOLCENGINE_MODEL` |
 | 火山引擎 Agent Plan | `VOLCENGINE_AGENT_API_KEY`、`VOLCENGINE_AGENT_BASE_URL`、`VOLCENGINE_AGENT_MODEL` |
 | 火山引擎 Coding Plan | `VOLCENGINE_CODING_API_KEY`、`VOLCENGINE_CODING_BASE_URL`、`VOLCENGINE_CODING_MODEL` |
@@ -126,6 +134,8 @@ MiniMax Code OAuth 用 MiniMax Code 账号登录后调用模型，不需要 API 
 | 硅基流动 SiliconFlow（国内站） | `SILICONFLOW_API_KEY`、`SILICONFLOW_BASE_URL`、`SILICONFLOW_MODEL` |
 | 硅基流动（国际站） | `SILICONFLOW_GLOBAL_API_KEY`、`SILICONFLOW_GLOBAL_BASE_URL`、`SILICONFLOW_GLOBAL_MODEL` |
 | Ollama（本地） | `OLLAMA_API_KEY`（可填 `ollama`）、`OLLAMA_BASE_URL`、`OLLAMA_MODEL` |
+| xAI Grok | `XAI_API_KEY`、`XAI_BASE_URL`、`XAI_MODEL` |
+| OpenRouter | `OPENROUTER_API_KEY`、`OPENROUTER_BASE_URL`、`OPENROUTER_MODEL` |
 | 豆包语音（云端语音） | `VOLCENGINE_TTS_API_KEY` |
 | Anthropic | `ANTHROPIC_API_KEY`、`ANTHROPIC_BASE_URL`、`ANTHROPIC_MODEL` |
 | Azure | `AZURE_OPENAI_API_KEY`、`AZURE_OPENAI_ENDPOINT`、`AZURE_OPENAI_DEPLOYMENT`、`AZURE_OPENAI_API_VERSION`、`AZURE_OPENAI_MODEL` |

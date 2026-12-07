@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Share2, Shield } from "lucide-react";
+import { AdminAccountSwitcher } from "@/components/admin/admin-account-switcher";
 import { AdminViewAsBanner } from "@/components/admin/admin-view-as-banner";
 import { EulaUpgradeDialog } from "@/components/eula/eula-upgrade-dialog";
 import { ImportTasksIndicator } from "@/components/import-tasks/import-tasks-indicator";
@@ -19,8 +20,10 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useMobileNav } from "@/contexts/MobileNavContext";
 import { APP_BRAND, getMobileNavItems, NAV_ITEMS, isBarePath } from "@/lib/app-navigation";
 import { useEulaGate } from "@/lib/hooks/use-eula-gate";
+import { useAccountCapabilities } from "@/lib/hooks/use-account-capabilities";
 import { usePageTelemetry } from "@/lib/hooks/use-page-telemetry";
 import { useSetupRedirect } from "@/lib/hooks/use-setup-redirect";
+import { AppShellHeaderExtension, getExtraNavItems } from "@wrong-notebook/app-shell-extension";
 import { shareCurrentPage } from "@/lib/share-page";
 import type { ManualCopySharePayload, WeChatShareGuidePayload } from "@/lib/share-page";
 import { cn } from "@/lib/utils";
@@ -34,6 +37,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const [manualShare, setManualShare] = useState<ManualCopySharePayload | null>(null);
     const mobileNavItems = getMobileNavItems(fourth);
     const { data: session, status } = useSession();
+    const { capabilities } = useAccountCapabilities();
+    const extraNavItems = getExtraNavItems(capabilities);
     const isAdmin = session?.user?.role === "admin";
     const isBare = isBarePath(pathname);
     useSetupRedirect(isAdmin && !isBare);
@@ -56,11 +61,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 md:h-16 md:px-8">
                     <Link href="/" className="flex shrink-0 items-center gap-2">
                         <Image src={APP_BRAND.iconSrc} alt="" width={32} height={32} className="rounded-lg" priority unoptimized />
-                        {/* 手机上只显示图标，给「识别任务」入口留出位置 */}
-                        <span className="hidden text-base font-semibold tracking-tight sm:inline">{t.pageTitle.base}</span>
+                        {/* 中小屏只显示图标，给导航与「识别任务」入口留出位置 */}
+                        <span className="hidden text-base font-semibold tracking-tight lg:inline">{t.pageTitle.base}</span>
                     </Link>
 
-                    <nav className="ml-2 min-w-0 flex-1 overflow-x-auto hidden items-center gap-1 md:flex lg:ml-4">
+                    <ImportTasksIndicator className="shrink-0" />
+
+                    <nav className="min-w-0 flex-1 overflow-x-auto hidden items-center gap-1 md:flex lg:ml-1">
                         {NAV_ITEMS.map((item) => {
                             const active = item.match(pathname);
                             const Icon = item.icon;
@@ -69,22 +76,44 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                                     key={item.key}
                                     href={item.href}
                                     className={cn(
-                                        "flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium transition-colors lg:px-3",
+                                        "flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-2 text-xs font-medium transition-colors lg:gap-1.5 lg:px-3 lg:text-sm",
                                         active
                                             ? "bg-accent text-accent-foreground"
                                             : "text-muted-foreground hover:bg-muted hover:text-foreground"
                                     )}
                                     aria-current={active ? "page" : undefined}
                                 >
-                                    <Icon className="h-4 w-4" />
+                                    <Icon className="hidden h-4 w-4 lg:block" />
                                     {t.nav[item.key]}
+                                </Link>
+                            );
+                        })}
+                        {extraNavItems.map((item) => {
+                            const active = item.match(pathname);
+                            const Icon = item.icon;
+                            return (
+                                <Link
+                                    key={item.key}
+                                    href={item.href}
+                                    className={cn(
+                                        "flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-1.5 py-2 text-xs font-medium transition-colors lg:gap-1.5 lg:px-3 lg:text-sm",
+                                        active
+                                            ? "bg-accent text-accent-foreground"
+                                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                                    )}
+                                    aria-current={active ? "page" : undefined}
+                                >
+                                    <Icon className="hidden h-4 w-4 lg:block" />
+                                    {item.label}
                                 </Link>
                             );
                         })}
                     </nav>
 
                     <div className="ml-auto flex items-center gap-1">
-                        {userName && (
+                        {isAdmin ? (
+                            <AdminAccountSwitcher userName={userName} userEmail={session?.user?.email ?? undefined} />
+                        ) : userName && (
                             <span className="mr-2 hidden max-w-40 items-center gap-2 truncate text-sm text-muted-foreground xl:flex">
                                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
                                     {userName.slice(0, 1).toUpperCase()}
@@ -100,7 +129,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                                 </Button>
                             </Link>
                         )}
-                        <ImportTasksIndicator className="mr-1" />
+                        <AppShellHeaderExtension capabilities={capabilities} />
                         <ThemeToggle />
                         <SettingsDialog />
                         <Button

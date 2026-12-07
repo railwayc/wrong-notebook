@@ -19,9 +19,9 @@ import { MOBILE_NAV_FOURTH_OPTIONS } from "@/lib/mobile-nav";
 const logger = createLogger('api:user');
 
 const userUpdateSchema = z.object({
-    name: z.string().optional(),
+    name: z.string().max(100).optional(),
     email: z.string().trim().toLowerCase().max(254).optional(),
-    password: z.string().optional(),
+    password: z.string().max(128).optional(),
     /** 修改密码时必须提供并校验当前密码；管理员首次修改默认密码除外 */
     currentPassword: z.string().optional(),
     educationStage: z.preprocess((val) => (val === '' ? undefined : val), z.enum(["primary", "junior_high", "senior_high", "university"]).optional()),
@@ -199,24 +199,33 @@ export const PATCH = withUser(handlePatch);
 
 const deleteAccountSchema = z.object({
     password: z.string().min(1),
+    /** 二次确认：输入本人邮箱或用户名，防止误触 */
+    confirmEmail: z.string().trim().min(1).max(254),
 });
 
 /**
  * DELETE /api/user
- * 普通用户注销自己的账号：校验密码后删除用户，名下数据由数据库级联删除。
- * 管理员不能自助注销，避免实例失去管理员；清空数据请使用系统初始化。
+ * 管理员注销自己的账号：校验账号名二次确认与密码后删除用户，名下数据由数据库级联删除。
+ * 学生账号不能自助注销，由管理员在用户管理中删除。
  */
 async function handleDelete(req: Request, { user, session }: AuthenticatedContext) {
     if (session.user.id !== user.id) {
         return forbidden("Cannot delete another account while viewing as it");
     }
-    if (user.role === 'admin') {
-        return forbidden("Administrators cannot delete their own account");
+    if (user.role !== 'admin') {
+        return forbidden("Student accounts cannot self-delete");
     }
 
     const parsed = deleteAccountSchema.safeParse(await req.json().catch(() => null));
     if (!parsed.success) {
         return validationError("Invalid input", parsed.error.issues);
+    }
+
+    const confirmation = parsed.data.confirmEmail.toLowerCase();
+    const matchesAccount = confirmation === user.email.toLowerCase()
+        || (user.name ? confirmation === user.name.toLowerCase() : false);
+    if (!matchesAccount) {
+        return badRequest("Account confirmation does not match");
     }
 
     if (!(await compare(parsed.data.password, user.password))) {

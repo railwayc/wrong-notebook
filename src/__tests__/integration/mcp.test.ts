@@ -220,6 +220,7 @@ beforeEach(async () => {
     resetBackgroundTasksForTest();
     vi.stubEnv('MCP_API_KEY', API_KEY);
     vi.stubEnv('MCP_USER_EMAIL', 'mcp@example.com');
+    vi.stubEnv('MCP_ALLOWED_EMAILS', '');
     await database.user.deleteMany();
     await database.user.create({
         data: { id: 'user-1', email: 'mcp@example.com', password: 'test-only', masteryThreshold: 50 },
@@ -392,7 +393,58 @@ describe('MCP 服务', () => {
             'analyze_geogebra',
             'split_questions',
             'get_background_task',
+            'list_routable_accounts',
         ]));
+    });
+
+    it('MCP_ALLOWED_EMAILS 允许按 account 切换目标账号', async () => {
+        await database.user.create({
+            data: { id: 'child-1', email: 'child@example.com', name: '小明', password: 'test-only', masteryThreshold: 50 },
+        });
+        await database.subject.create({
+            data: { id: 'child-math', name: '数学', userId: 'child-1', subjectKey: 'math', tagSet: 'default', stage: 'junior_high' },
+        });
+        vi.stubEnv('MCP_ALLOWED_EMAILS', 'child@example.com');
+
+        const accounts = toolJson((await callTool('list_routable_accounts')).result!) as {
+            defaultAccount: { email: string };
+            routingEnabled: boolean;
+            accounts: { email: string }[];
+        };
+        expect(accounts.routingEnabled).toBe(true);
+        expect(accounts.defaultAccount.email).toBe('mcp@example.com');
+        expect(accounts.accounts.map((account) => account.email)).toEqual(
+            expect.arrayContaining(['mcp@example.com', 'child@example.com']),
+        );
+
+        const childNotebooks = toolJson((await callTool('list_notebooks', { account: 'child@example.com' })).result!) as {
+            notebooks: { id: string }[];
+        };
+        expect(childNotebooks.notebooks.map((notebook) => notebook.id)).toEqual(['child-math']);
+        const defaultNotebooks = toolJson((await callTool('list_notebooks')).result!) as { notebooks: { id: string }[] };
+        expect(defaultNotebooks.notebooks.map((notebook) => notebook.id)).toEqual(['math']);
+    });
+
+    it('未配置 MCP_ALLOWED_EMAILS 时指定其他账号返回工具错误', async () => {
+        await database.user.create({
+            data: { id: 'child-1', email: 'child@example.com', password: 'test-only' },
+        });
+
+        const response = await callTool('list_notebooks', { account: 'child@example.com' });
+        expect(response.result?.isError).toBe(true);
+        expect(response.result?.content[0].text).toContain('MCP_ALLOWED_EMAILS is not configured');
+    });
+
+    it('account 不在 MCP_ALLOWED_EMAILS 白名单时返回工具错误', async () => {
+        await database.user.createMany({ data: [
+            { id: 'child-1', email: 'child@example.com', password: 'test-only' },
+            { id: 'other-1', email: 'other@example.com', password: 'test-only' },
+        ] });
+        vi.stubEnv('MCP_ALLOWED_EMAILS', 'child@example.com');
+
+        const response = await callTool('list_notebooks', { account: 'other@example.com' });
+        expect(response.result?.isError).toBe(true);
+        expect(response.result?.content[0].text).toContain('not listed in MCP_ALLOWED_EMAILS');
     });
 
     it('list_notebooks 返回当前账号的错题本', async () => {
@@ -665,6 +717,70 @@ describe('MCP 服务', () => {
         expect(editedData.updated).toBe(1);
         expect(editedData.failed).toBe(0);
         expect((await database.errorItem.findUnique({ where: { id: 'shared-item' } }))?.source).toBe('可编辑修改');
+    });
+
+    it('共享错题本被降级或移除后 MCP AI 写工具与练习工具按角色拦截', async () => {
+        await createSharedQuestion('read');
+
+        const writeTools: [string, Record<string, unknown>][] = [
+            ['reanswer_question', { id: 'abc123' }],
+            ['retag_question', { id: 'abc123' }],
+            ['redraw_figure', { id: 'abc123' }],
+            ['fix_latex', { id: 'abc123' }],
+            ['generate_svg_animation', { id: 'abc123' }],
+            ['analyze_geogebra', { id: 'abc123' }],
+        ];
+        for (const [name, args] of writeTools) {
+            const response = await callTool(name, args);
+            expect(response.result?.isError).toBe(true);
+            expect(response.result?.content[0].text).toContain('not writable');
+        }
+        expect(mocks.reanswerQuestion).not.toHaveBeenCalled();
+        expect(mocks.suggestKnowledgeTags).not.toHaveBeenCalled();
+        expect(mocks.generateFigureSvg).not.toHaveBeenCalled();
+        expect(mocks.fixLatex).not.toHaveBeenCalled();
+        expect(mocks.generateSvgAnimation).not.toHaveBeenCalled();
+        expect(mocks.analyzeForGeogebra).not.toHaveBeenCalled();
+        expect(await database.errorItem.findUnique({
+            where: { id: 'shared-item' },
+            select: { answerText: true, figureSvg: true, svgAnimation: true, geogebraCommands: true },
+        })).toMatchObject({ answerText: '42', figureSvg: null, svgAnimation: null, geogebraCommands: null });
+
+        // 只读成员可通过练习工具记录自己的作答，但错题掌握度不变
+        const masteryFields = { masteryProbability: true, masteryLevel: true, masterySource: true, masteryReason: true, masteryEvaluatedAt: true } as const;
+        const masteryBefore = await database.errorItem.findUnique({ where: { id: 'shared-item' }, select: masteryFields });
+        const recorded = await callTool('record_practice_result', { errorItemId: 'abc123', result: 'correct' });
+        expect(recorded.result?.isError).toBeFalsy();
+        expect(await database.errorItem.findUnique({ where: { id: 'shared-item' }, select: masteryFields })).toEqual(masteryBefore);
+
+        // 提升为可编辑成员后可以正常改写
+        await database.notebookShare.update({
+            where: { subjectId_memberId: { subjectId: 'shared-math', memberId: 'user-1' } },
+            data: { role: 'edit' },
+        });
+        mocks.reanswerQuestion.mockResolvedValue(reanswerResult({ answerText: '成员重新解答' }));
+        const edited = await callTool('reanswer_question', { id: 'abc123' });
+        const editedData = toolJson(edited.result!) as { saved: boolean };
+        expect(editedData.saved).toBe(true);
+        expect((await database.errorItem.findUnique({ where: { id: 'shared-item' } }))?.answerText).toBe('成员重新解答');
+
+        // 移除共享后，读写练习工具都不能再基于该题
+        await database.notebookShare.delete({
+            where: { subjectId_memberId: { subjectId: 'shared-math', memberId: 'user-1' } },
+        });
+        mocks.consumeAiQuota.mockClear();
+        const readTools: [string, Record<string, unknown>][] = [
+            ['generate_variant', { errorItemId: 'abc123' }],
+            ['get_variant', { errorItemId: 'abc123' }],
+            ['grade_answer', { errorItemId: 'abc123', userAnswer: '42' }],
+            ['record_practice_result', { errorItemId: 'abc123', result: 'correct' }],
+        ];
+        for (const [name, args] of readTools) {
+            const response = await callTool(name, args);
+            expect(response.result?.isError).toBe(true);
+            expect(response.result?.content[0].text.toLowerCase()).toContain('not found');
+        }
+        expect(mocks.consumeAiQuota).not.toHaveBeenCalled();
     });
 
     it('list_tags 返回叶子知识点标签', async () => {

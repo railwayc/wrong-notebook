@@ -25,7 +25,7 @@ import {
  */
 
 /** 当前备份文件版本号 */
-export const BACKUP_VERSION = 31;
+export const BACKUP_VERSION = 33;
 
 /** 备份文件中的用户对象 */
 export interface BackupUser {
@@ -127,6 +127,10 @@ export interface BackupErrorItem {
     originalImageUrl: string;
     ocrText: string | null;
     questionText: string | null;
+    /** 规范化题干哈希；version 31 起导出，旧版备份缺省时导入按题干文本重算 */
+    normalizedHash?: string | null;
+    /** 规范化题干长度；version 31 起导出，旧版备份缺省时导入按题干文本重算 */
+    normalizedLength?: number | null;
     answerText: string | null;
     analysis: string | null;
     /** AI 生成的解析配图（SVG）；第 22 版起导出，旧版备份缺省为无 */
@@ -238,6 +242,10 @@ export interface BackupExamQuestion {
     /** version 23 起导出；真题库来源题目 ID 快照，旧版备份缺省为 null */
     bankQuestionId?: string | null;
     sourceShortId: string;
+    /** version 32 起导出；单题出题方式（original / generate），旧版备份缺省为 null */
+    mode?: string | null;
+    /** version 32 起导出；单题变式难度，旧版备份缺省为 null */
+    difficulty?: string | null;
     status: string;
     questionText: string | null;
     answerText: string | null;
@@ -427,7 +435,7 @@ export interface BackupFile {
     customQuestionTypes: BackupCustomQuestionType[];
     /** 全站共享的真题库（version 14 起导出） */
     questionBanks: BackupQuestionBank[];
-    /** 个人宠物及积分流水（version 31 起导出） */
+    /** 个人宠物及积分流水（version 33 起导出） */
     pets: BackupPet[];
     /** 动画讲解的云端语音 */
     ttsSpeeches: unknown[];

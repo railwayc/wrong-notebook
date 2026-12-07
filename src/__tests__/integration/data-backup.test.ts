@@ -33,6 +33,7 @@ import { POST as GENERATE_PRACTICE } from '@/app/api/practice/generate/route';
 import { sanitizeFigureSvg } from '@/lib/figure-svg';
 import { embedNarration, sanitizeSvgAnimation } from '@/lib/svg-animation';
 import { encodeMp3 } from '@/lib/tts/mp3';
+import { importSpeeches } from '@/lib/tts/speech-cache';
 import { seedChineseTags } from '@/lib/tags/seed';
 import { BACKUP_EXTENSIONS } from '@/lib/backup-extensions';
 import { MAX_BACKUP_IMPORT_BYTES } from '@/lib/backup/limits';
@@ -276,9 +277,9 @@ describe('数据导出后再导入（真实 SQLite）', () => {
         spy.mockRestore();
     });
 
-    it('导出文件使用第 30 版格式，包含 tagSet、小问、练习生成题、试卷配图、题库来源、自定义题型、空共享关系与空的 extensions', async () => {
+    it('导出文件使用第 32 版格式，包含 tagSet、小问、练习生成题、试卷配图、单题出题方式、题库来源、自定义题型、空共享关系与空的 extensions', async () => {
         const backup = await exportBackup();
-        expect(backup.version).toBe(30);
+        expect(backup.version).toBe(32);
         expect(backup.notebookShares).toEqual([]);
         expect(backup.errorItems.find((item: { id: string }) => item.id === 'item-1')?.subQuestions)
             .toBe(JSON.stringify([
@@ -798,8 +799,8 @@ describe('数据导出后再导入（真实 SQLite）', () => {
                 subjectIds: JSON.stringify(['math']), tagNames: JSON.stringify(['自定义标签']), resultsRecordedAt: new Date('2026-10-22T00:00:00Z'),
                 createdAt: new Date('2026-10-21T00:00:00Z'),
                 questions: { create: [
-                    { id: 'question-1', order: 0, errorItemId: 'item-1', bankQuestionId: 'bank-q-1', sourceShortId: 'AbC234', status: 'ready', questionText: '试卷新题', answerText: '答', analysis: '析', figureSvg: figure, figureImage, figureUploadImage: figureUpload, figureSource: 'image', figureScale: 75, figureAlign: 'right', answerSpacePx: 180, score: 2.5, printRegions, qrMarkers },
-                    { id: 'question-2', order: 1, errorItemId: 'item-1', sourceShortId: 'AbC234', status: 'pending' },
+                    { id: 'question-1', order: 0, errorItemId: 'item-1', bankQuestionId: 'bank-q-1', sourceShortId: 'AbC234', mode: 'generate', difficulty: 'hard', status: 'ready', questionText: '试卷新题', answerText: '答', analysis: '析', figureSvg: figure, figureImage, figureUploadImage: figureUpload, figureSource: 'image', figureScale: 75, figureAlign: 'right', answerSpacePx: 180, score: 2.5, printRegions, qrMarkers },
+                    { id: 'question-2', order: 1, errorItemId: 'item-1', sourceShortId: 'AbC234', mode: 'original', difficulty: null, status: 'pending' },
                 ] },
             },
         });
@@ -843,7 +844,7 @@ describe('数据导出后再导入（真实 SQLite）', () => {
             resultsRecordedAt: new Date('2026-10-22T00:00:00Z'), createdAt: new Date('2026-10-21T00:00:00Z'),
         });
         expect(paper.questions).toMatchObject([
-            { order: 0, errorItemId: item.id, bankQuestionId: 'bank-q-1', sourceShortId: 'AbC234', status: 'ready', questionText: '试卷新题', figureSvg: figure, figureImage, figureUploadImage: figureUpload, figureSource: 'image', figureScale: 75, figureAlign: 'right', answerSpacePx: 180, score: 2.5, printRegions, qrMarkers },
+            { order: 0, errorItemId: item.id, bankQuestionId: 'bank-q-1', sourceShortId: 'AbC234', mode: 'generate', difficulty: 'hard', status: 'ready', questionText: '试卷新题', figureSvg: figure, figureImage, figureUploadImage: figureUpload, figureSource: 'image', figureScale: 75, figureAlign: 'right', answerSpacePx: 180, score: 2.5, printRegions, qrMarkers },
             // 导出时仍在生成的题目按失败导入，缺省配图比例为 100、位置为居中，留白按全局档位，分值未设，打印区域为空
             { order: 1, errorItemId: item.id, status: 'failed', figureScale: 100, figureAlign: 'center', answerSpacePx: null, score: null, printRegions: null, qrMarkers: null },
         ]);
@@ -1179,7 +1180,7 @@ describe('数据导出后再导入（真实 SQLite）', () => {
         expect(response.status).toBe(200);
         const compressed = Buffer.from(await response.arrayBuffer());
         expect([compressed[0], compressed[1]]).toEqual([0x1f, 0x8b]);
-        expect(JSON.parse(gunzipSync(compressed).toString('utf8')).version).toBe(30);
+        expect(JSON.parse(gunzipSync(compressed).toString('utf8')).version).toBe(32);
 
         await clearUserData();
         const imported = await IMPORT(new Request('http://localhost/api/import', {
@@ -1236,12 +1237,13 @@ describe('共享错题本备份', () => {
         expect(backup.reviewSchedules).toContainEqual(expect.objectContaining({ errorItemId: 'member-item' }));
 
         await clearUserData();
+        // 普通用户导入只建立待接受邀请；统计不暴露邮箱是否存在，故均为 0
         const { stats } = await importBackup(backup);
-        expect(stats).toMatchObject({ notebookSharesCreated: 1, notebookSharesSkipped: 0 });
+        expect(stats).toMatchObject({ notebookSharesCreated: 0, notebookSharesSkipped: 0 });
 
         const subject = await database.subject.findFirstOrThrow({ where: { userId: 'user-1', name: '数学' } });
         expect(await database.notebookShare.findFirstOrThrow({ where: { subjectId: subject.id } })).toMatchObject({
-            memberId: member.id, role: 'edit', status: 'active', invitedById: 'user-1',
+            memberId: member.id, role: 'edit', status: 'invited', invitedById: 'user-1',
         });
         const importedMemberItem = await database.errorItem.findFirstOrThrow({ where: { questionText: '成员录入的题目' } });
         expect(importedMemberItem).toMatchObject({
@@ -1251,10 +1253,66 @@ describe('共享错题本备份', () => {
             scheduledFor: new Date('2026-12-01T00:00:00Z'),
         });
 
-        // 重复导入按备份更新角色/状态，不新增关系
+        // 重复导入按备份更新角色，但保留已有邀请状态、不新增关系
         const again = await importBackup(backup);
         expect(again.stats.notebookSharesCreated).toBe(0);
         expect(await database.notebookShare.count()).toBe(1);
+        expect(await database.notebookShare.findFirstOrThrow({ where: { subjectId: subject.id } })).toMatchObject({
+            status: 'invited', invitedById: 'user-1',
+        });
+    });
+
+    it('被移除的共享成员导出不含所有者错题本中的题目、复习计划与语音', async () => {
+        const member = await database.user.create({
+            data: { id: 'member-1', email: 'member@example.com', password: 'test-only', name: '成员' },
+        });
+        await database.notebookShare.create({
+            data: { subjectId: 'math', memberId: member.id, invitedById: 'user-1', role: 'edit', status: 'active' },
+        });
+        const narrated = embedNarration(animation('画面'), [{ begin: 0, text: '先看条件' }]);
+        await database.errorItem.create({
+            data: {
+                id: 'member-item', userId: member.id, subjectId: 'math', originalImageUrl: '',
+                questionText: '成员录入后被移除的题目', answerText: '答案', analysis: '解析',
+                svgAnimation: narrated,
+            },
+        });
+        await database.reviewSchedule.create({
+            data: { errorItemId: 'member-item', scheduledFor: new Date('2026-12-01T00:00:00Z') },
+        });
+        const audio = encodeMp3({ sampleRate: 24000, samples: new Float32Array(2400) }).toString('base64');
+        const speech = { provider: 'minimax', model: 'speech-2.8-hd', voice: 'male-qn-jingying', language: 'zh', text: '先看条件', audio };
+        await importSpeeches([speech]);
+
+        // 所有者导出：成员录入的题、复习计划与语音均随错题本归属导出
+        const ownerBackup = await exportBackup();
+        expect(ownerBackup.errorItems.map((item: { id: string }) => item.id)).toContain('member-item');
+        expect(ownerBackup.reviewSchedules).toContainEqual(expect.objectContaining({ errorItemId: 'member-item' }));
+        expect(ownerBackup.ttsSpeeches).toContainEqual(speech);
+
+        // 成员被移除后以自己身份导出：不再带走所有者错题本中的题目、计划与语音
+        await database.notebookShare.deleteMany({ where: { subjectId: 'math' } });
+        // 成员自己的错题本与无错题本的历史错题仍应导出
+        await database.subject.create({
+            data: { id: 'member-math', name: '成员数学', stage: 'junior_high', subjectKey: 'math', userId: member.id },
+        });
+        await database.errorItem.create({
+            data: { id: 'member-own', userId: member.id, subjectId: 'member-math', originalImageUrl: '', questionText: '成员自有题目' },
+        });
+        await database.errorItem.create({
+            data: { id: 'member-legacy', userId: member.id, subjectId: null, originalImageUrl: '', questionText: '成员历史题目' },
+        });
+        mocks.session = { user: { id: member.id, email: member.email, role: 'user' }, expires: '2099-01-01' };
+        try {
+            const memberBackup = await exportBackup();
+            const ids = memberBackup.errorItems.map((item: { id: string }) => item.id);
+            expect(ids).not.toContain('member-item');
+            expect(ids).toEqual(expect.arrayContaining(['member-own', 'member-legacy']));
+            expect(memberBackup.reviewSchedules).not.toContainEqual(expect.objectContaining({ errorItemId: 'member-item' }));
+            expect(memberBackup.ttsSpeeches).toEqual([]);
+        } finally {
+            mocks.session = { user: { id: 'user-1', email: 'backup-test@example.com', role: 'user' }, expires: '2099-01-01' };
+        }
     });
 
     it('备份中的成员邮箱在本机不存在时跳过共享关系，题目仍导入', async () => {
@@ -1272,9 +1330,68 @@ describe('共享错题本备份', () => {
 
         await clearUserData();
         const { stats } = await importBackup(backup);
-        expect(stats.notebookSharesSkipped).toBe(1);
+        // 普通导入不报告跳过计数，避免据此判断邮箱是否已注册
+        expect(stats.notebookSharesSkipped).toBe(0);
         expect(await database.notebookShare.count()).toBe(0);
         expect(await database.errorItem.count({ where: { questionText: '成员录入的题目' } })).toBe(1);
+    });
+
+    it('普通用户导入伪造的 active 共享只建立邀请，且无法按统计枚举注册邮箱', async () => {
+        const victim = await database.user.create({
+            data: { id: 'victim-1', email: 'victim@example.com', password: 'test-only', name: 'Victim' },
+        });
+        const backup = await exportBackup();
+        backup.notebookShares = [{
+            id: 'forged-share-1',
+            subjectId: 'math',
+            memberEmail: 'victim@example.com',
+            memberName: 'Victim',
+            role: 'edit',
+            status: 'active',
+            invitedByEmail: 'admin@example.com',
+            createdAt: '2026-12-01T00:00:00.000Z',
+            updatedAt: '2026-12-01T00:00:00.000Z',
+        }];
+
+        await clearUserData();
+        const { stats } = await importBackup(backup);
+        // 统计均为 0：既未绕过同意直接生效，也不暴露该邮箱是否已注册
+        expect(stats).toMatchObject({ notebookSharesCreated: 0, notebookSharesUpdated: 0, notebookSharesSkipped: 0 });
+        const subject = await database.subject.findFirstOrThrow({ where: { userId: 'user-1', name: '数学' } });
+        expect(await database.notebookShare.findFirstOrThrow({ where: { subjectId: subject.id } })).toMatchObject({
+            memberId: victim.id, role: 'edit', status: 'invited', invitedById: 'user-1',
+        });
+
+        // 伪造的邀请人同样不被采信：邀请人固定为当前导入账号
+        expect((await database.notebookShare.findFirstOrThrow({ where: { subjectId: subject.id } })).invitedById).toBe('user-1');
+
+        // 未注册邮箱与已注册邮箱返回相同的共享统计
+        const unknownBackup = structuredClone(backup);
+        unknownBackup.notebookShares[0].memberEmail = 'unknown@example.com';
+        await clearUserData();
+        const { stats: unknownStats } = await importBackup(unknownBackup);
+        expect(unknownStats).toMatchObject({ notebookSharesCreated: 0, notebookSharesSkipped: 0 });
+        expect(await database.notebookShare.count()).toBe(0);
+    });
+
+    it('管理员整站导入按备份恢复 active 共享关系', async () => {
+        const member = await database.user.create({
+            data: { id: 'member-1', email: 'member@example.com', password: 'test-only', name: '成员' },
+        });
+        await database.notebookShare.create({
+            data: { subjectId: 'math', memberId: member.id, invitedById: 'user-1', role: 'edit', status: 'active' },
+        });
+        mocks.session = { user: { id: 'user-1', email: 'backup-test@example.com', role: 'admin' }, expires: '2099-01-01' };
+        await database.user.update({ where: { id: 'user-1' }, data: { role: 'admin' } });
+        const backup = await exportBackup('?all=true');
+
+        await clearUserData();
+        const { stats } = await importBackup(backup, '?all=true');
+        expect(stats.notebookSharesCreated).toBe(1);
+        const subject = await database.subject.findFirstOrThrow({ where: { userId: 'user-1', name: '数学' } });
+        expect(await database.notebookShare.findFirstOrThrow({ where: { subjectId: subject.id } })).toMatchObject({
+            memberId: member.id, role: 'edit', status: 'active', invitedById: 'user-1',
+        });
     });
 
     it('旧版备份没有共享字段时正常导入', async () => {

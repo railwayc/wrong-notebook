@@ -69,8 +69,14 @@ services:
       - HTTPS_ENABLED=true
       - CERT_DOMAIN=YOUR_IP_OR_DOMAIN  # 替换为你的 IP 或域名
       - NEXTAUTH_URL=https://YOUR_IP_OR_DOMAIN
-      - NEXTAUTH_SECRET=your_secret_key
+      # NEXTAUTH_SECRET 留空时容器首次启动自动生成并保存到数据卷
+      #- NEXTAUTH_SECRET=可选，留空自动生成
       - AUTH_TRUST_HOST=true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     volumes:
       - ./certs:/app/certs  # 证书持久化
 ```
@@ -102,6 +108,7 @@ docker logs wrong-notebook | grep -i cert
 | `NEXTAUTH_URL` | 是 | - | 完整访问地址 |
 | `AUTH_TRUST_HOST` | 是 | - | 设为 `true` |
 | `HTTPS_PORT` | 否 | `8443` | 容器内 HTTPS 监听端口；宿主 443 映射到该端口 |
+| `CERT_DIR` | 否 | `/app/certs` | 证书目录；非 root 启动且该目录不可写时自动回退到 `CONFIG_DIR/certs` |
 
 ### 使用自定义证书
 
