@@ -14,6 +14,7 @@ import { importPaperGroups, importErrorItems } from "./error-items";
 import { importReviewSchedules, importExamPapers } from "./exams";
 import { importPracticeRecords, syncMasteryThreshold } from "./practice";
 import { importPracticeQuestions } from "./practice-questions";
+import { importPets } from "./pets";
 import { importRegisteredExtensions } from "./misc";
 
 export { createImportContext } from "./types";
@@ -40,6 +41,7 @@ export async function importBackupData(options: ImportWriterOptions): Promise<Im
     await importQuestionBanks(ctx);
     // 4.2 智能练习生成题（练习记录会引用）
     await importPracticeQuestions(ctx);
+    await importPets(ctx);
     // 5-6. 复习计划与试卷
     await importReviewSchedules(ctx);
     await importExamPapers(ctx);

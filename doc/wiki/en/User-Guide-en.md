@@ -147,6 +147,14 @@ If you already have a question bank in Excel (.xlsx) or CSV format, you can impo
 
 CSV files automatically detect comma, semicolon or tab delimiters; UTF-8, UTF-16 and GBK encodings are supported (CSV files exported from Excel in Chinese can be imported directly).
 
+## Pet garden
+
+Open **Pets** from navigation to create multiple named companions. The picker has 49 choices across mythical, animal, cartoon and pixel categories. Artwork ships with the app and works offline.
+
+Each pet card shows its current points, all-time high score, growth stage and progress. Quick rewards and deductions add a history entry immediately; custom changes accept a reason and point amount. Stages use the all-time high score, so deductions never reverse growth. Pets and their point logs are included in personal backups and can be merged into another account. This feature does not call AI or send telemetry.
+
+Artwork sources and CC BY 4.0 attribution are linked at the bottom of the Pets page. On mobile, choose **Pets** as the 4th bottom navigation entry in **Settings → General**.
+
 ## Duplicate detection
 
 On import, the question text is compared with the current user's existing questions across all notebooks. The default threshold is 90% and can be changed in your general settings.

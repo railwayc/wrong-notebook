@@ -5,6 +5,8 @@ import {
     MAX_BACKUP_EXAM_PAPERS,
     MAX_BACKUP_EXAM_QUESTIONS,
     MAX_BACKUP_PAPER_GROUPS,
+    MAX_BACKUP_PETS,
+    MAX_BACKUP_PET_LOGS,
     MAX_BACKUP_PRACTICE_QUESTIONS,
     MAX_BACKUP_PRACTICE_RECORDS,
     MAX_BACKUP_QUESTION_BANKS,
@@ -23,7 +25,7 @@ import {
  */
 
 /** 当前备份文件版本号 */
-export const BACKUP_VERSION = 30;
+export const BACKUP_VERSION = 31;
 
 /** 备份文件中的用户对象 */
 export interface BackupUser {
@@ -382,6 +384,27 @@ export interface BackupQuestionBank {
     updatedAt: string | Date;
     questions: BackupBankQuestion[];
 }
+
+export interface BackupPetPointLog {
+    id: string;
+    delta: number;
+    reason: string;
+    category: string | null;
+    requestId: string;
+    createdAt: string | Date;
+}
+
+export interface BackupPet {
+    id: string;
+    userId: string;
+    name: string;
+    species: string;
+    points: number;
+    maxPoints: number;
+    createdAt: string | Date;
+    updatedAt: string | Date;
+    pointLogs: BackupPetPointLog[];
+}
 /** 备份文件的顶层结构：导出侧写出的结构 */
 export interface BackupFile {
     version: number;
@@ -404,6 +427,8 @@ export interface BackupFile {
     customQuestionTypes: BackupCustomQuestionType[];
     /** 全站共享的真题库（version 14 起导出） */
     questionBanks: BackupQuestionBank[];
+    /** 个人宠物及积分流水（version 31 起导出） */
+    pets: BackupPet[];
     /** 动画讲解的云端语音 */
     ttsSpeeches: unknown[];
     /** 未处理的识别导入任务（version 5 起导出） */
@@ -511,6 +536,13 @@ export type ImportedBackupQuestionBank = Omit<BackupQuestionBank, "createdAt" | 
     questions: ImportedBackupBankQuestion[];
 };
 
+export type ImportedBackupPetPointLog = Omit<BackupPetPointLog, "createdAt"> & { createdAt: ImportedDate };
+export type ImportedBackupPet = Omit<BackupPet, "createdAt" | "updatedAt" | "pointLogs"> & {
+    createdAt: ImportedDate;
+    updatedAt: ImportedDate;
+    pointLogs: ImportedBackupPetPointLog[];
+};
+
 /**
  * 导入侧可接受的备份结构。旧版本缺失的顶层字段标为可选，
  * 日期字段在导入侧为字符串（JSON 解析结果），避免拒绝旧版本备份。
@@ -534,6 +566,7 @@ export interface ImportableBackupFile {
     paperGroups?: ImportedBackupPaperGroup[];
     customQuestionTypes?: ImportedBackupCustomQuestionType[];
     questionBanks?: ImportedBackupQuestionBank[];
+    pets?: ImportedBackupPet[];
     ttsSpeeches?: unknown;
     importTasks?: unknown;
     importBatches?: unknown;
@@ -564,6 +597,19 @@ const backupExamPaperSchema = backupIdObjectSchema.extend({
 const backupQuestionBankSchema = backupIdObjectSchema.extend({
     questions: z.array(z.unknown()).max(MAX_BACKUP_BANK_QUESTIONS).optional(),
 });
+const backupPetLogSchema = backupIdObjectSchema.extend({
+    delta: z.number().int().min(-10000).max(10000).refine((value) => value !== 0),
+    reason: z.string().min(1).max(120),
+    requestId: z.string().uuid(),
+});
+const backupPetSchema = backupIdObjectSchema.extend({
+    userId: z.string().min(1).max(200),
+    name: z.string().min(1).max(32),
+    species: z.string().min(1).max(80),
+    points: z.number().int().min(0),
+    maxPoints: z.number().int().min(0),
+    pointLogs: z.array(backupPetLogSchema).max(MAX_BACKUP_PET_LOGS),
+}).refine((pet) => pet.maxPoints >= pet.points, "Pet maxPoints must be at least points");
 
 /**
  * 顶层 schema 保持对未来字段的宽容，但对会进入导入写入器的嵌套数组做结构与数量校验。
@@ -584,6 +630,7 @@ const backupFileSchema = z.object({
     paperGroups: z.array(z.record(z.string(), z.unknown())).max(MAX_BACKUP_PAPER_GROUPS).optional(),
     customQuestionTypes: z.array(z.record(z.string(), z.unknown())).max(MAX_BACKUP_TAGS).optional(),
     questionBanks: z.array(backupQuestionBankSchema).max(MAX_BACKUP_QUESTION_BANKS).optional(),
+    pets: z.array(backupPetSchema).max(MAX_BACKUP_PETS).optional(),
     importTasks: z.array(z.unknown()).max(MAX_BACKUP_ERROR_ITEMS).optional(),
     importBatches: z.array(z.unknown()).max(MAX_BACKUP_EXAM_PAPERS).optional(),
 }).passthrough();

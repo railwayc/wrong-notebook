@@ -110,6 +110,12 @@ export const GET = withUser(async (req: Request, { user, session }: Authenticate
             where: userFilter,
         });
 
+        const pets = await prisma.pet.findMany({
+            where: userFilter,
+            include: { pointLogs: { orderBy: [{ createdAt: "asc" }, { id: "asc" }] } },
+            orderBy: { createdAt: "asc" },
+        });
+
         const examPapers = await prisma.examPaper.findMany({
             where: userFilter,
             include: {
@@ -213,6 +219,7 @@ export const GET = withUser(async (req: Request, { user, session }: Authenticate
             paperGroups,
             customQuestionTypes,
             questionBanks,
+            pets,
             ttsSpeeches,
             importTasks,
             importBatches,
@@ -236,6 +243,7 @@ export const GET = withUser(async (req: Request, { user, session }: Authenticate
             ttsSpeechesCount: ttsSpeeches.length,
             questionBanksCount: questionBanks.length,
             customQuestionTypesCount: customQuestionTypes.length,
+            petsCount: pets.length,
         }, 'Data export completed');
 
         void recordEvent("data_exported", { scope: exportAll ? "all" : "user", rows: rowsBucket(errorItems.length) });

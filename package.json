@@ -9,6 +9,7 @@
     "prebuild": "node scripts/copy-pdfjs-assets.mjs",
     "build": "next build",
     "start": "next start",
+    "assets:pets": "node scripts/assets/pets/download.mjs",
     "lint": "eslint src --max-warnings=0",
     "test": "vitest run",
     "test:unit": "vitest run src/__tests__/unit",

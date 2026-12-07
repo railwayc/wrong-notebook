@@ -13,6 +13,7 @@ import type {
     ImportedBackupExamPaper,
     ImportedBackupPracticeRecord,
     ImportedBackupPracticeQuestion,
+    ImportedBackupPet,
     ImportedBackupReviewSchedule,
 } from "@/lib/backup/format";
 import { parseLastPractice } from "@/lib/last-practice";
@@ -172,6 +173,13 @@ export interface NormalizedPracticeQuestion {
     figureSvg: string | null;
 }
 
+export interface NormalizedPet {
+    raw: ImportedBackupPet;
+    createdAt: Date | undefined;
+    updatedAt: Date | undefined;
+    pointLogs: Array<{ raw: ImportedBackupPet["pointLogs"][number]; createdAt: Date | undefined }>;
+}
+
 /** 规范化后的导入数据：import-writer 直接据此写库 */
 export interface NormalizedImportData {
     data: ImportData;
@@ -190,6 +198,7 @@ export interface NormalizedImportData {
     paperGroups: NonNullable<ImportData['paperGroups']>;
     customQuestionTypes: NonNullable<ImportData['customQuestionTypes']>;
     questionBanks: NonNullable<ImportData['questionBanks']>;
+    pets: NormalizedPet[];
 }
 
 function normalizeErrorItem(item: ImportedBackupErrorItem): NormalizedErrorItem {
@@ -316,5 +325,11 @@ export function normalizeBackupForImport(body: ImportData, belongsToCurrentUser:
         paperGroups: body.paperGroups ?? [],
         customQuestionTypes: body.customQuestionTypes ?? [],
         questionBanks: body.questionBanks ?? [],
+        pets: (body.pets ?? []).map((pet) => ({
+            raw: pet,
+            createdAt: safeParseDate(pet.createdAt),
+            updatedAt: safeParseDate(pet.updatedAt),
+            pointLogs: pet.pointLogs.map((log) => ({ raw: log, createdAt: safeParseDate(log.createdAt) })),
+        })),
     };
 }

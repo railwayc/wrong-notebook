@@ -1,0 +1,299 @@
+{
+  "commit": "b6b55fef1e8636b540a6d016a4729ca8cdf2e60b",
+  "assets": [
+    {
+      "id": "unicorn",
+      "path": "public/pets/unicorn.svg",
+      "sha256": "6063b1ca7021881784eb5a8110997357026fb7376785e639850335a9c422a639",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f984.svg"
+    },
+    {
+      "id": "dragon",
+      "path": "public/pets/dragon.svg",
+      "sha256": "5ed37e8ecb5244d0866dd20e2ea3dd3b5cc0e87c5dd19ef817548ac4b7bf4e4a",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f409.svg"
+    },
+    {
+      "id": "dragon-face",
+      "path": "public/pets/dragon-face.svg",
+      "sha256": "690e9be7f5918999cf9df1ec69e4fd7ae879de28a628c386b32713267e0f8a79",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f432.svg"
+    },
+    {
+      "id": "merperson",
+      "path": "public/pets/merperson.svg",
+      "sha256": "4635bdbd55d47bc78d97e0e3610554fbb84669b463b531a6b858e57f4d016b83",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9dc.svg"
+    },
+    {
+      "id": "fairy",
+      "path": "public/pets/fairy.svg",
+      "sha256": "dab3bc62f4788c0febee936c0490b5cfa36b5c59a242de7c2e6721244fd70f60",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9da.svg"
+    },
+    {
+      "id": "genie",
+      "path": "public/pets/genie.svg",
+      "sha256": "267baff9d59a50814335933d58ee70b40634a0f174b03601194b4d08b5ade700",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9de.svg"
+    },
+    {
+      "id": "vampire",
+      "path": "public/pets/vampire.svg",
+      "sha256": "efa6a55deb47620b7c8077c1cd43bc6b3a2d5911acc1913bb1c397f5c23da4a5",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9db.svg"
+    },
+    {
+      "id": "elf",
+      "path": "public/pets/elf.svg",
+      "sha256": "b3cab358f3f2a3b5c8f669829b148f680e6e0b200ebbbcb3751f596cebd672d1",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9dd.svg"
+    },
+    {
+      "id": "alien",
+      "path": "public/pets/alien.svg",
+      "sha256": "bbf1271e53bd11b2bd29b696e72d9b1bac3d8712a55eed300a510b05137e7b84",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f47d.svg"
+    },
+    {
+      "id": "alien-monster",
+      "path": "public/pets/alien-monster.svg",
+      "sha256": "b79279a24d62e351b54ac16c2318fb317c75797dc4c896faa04c760b69571f11",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f47e.svg"
+    },
+    {
+      "id": "cat",
+      "path": "public/pets/cat.svg",
+      "sha256": "a7f61fb700b3a7d3cd6b6839e8574c330fe7baff59f0a964614a2cb324f95abf",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f431.svg"
+    },
+    {
+      "id": "dog",
+      "path": "public/pets/dog.svg",
+      "sha256": "52acbb8b0f2d817937b6de1581e298217887e62fb1265055fdcbacae10c669c3",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f436.svg"
+    },
+    {
+      "id": "rabbit",
+      "path": "public/pets/rabbit.svg",
+      "sha256": "19f213da129217b424595228e6f25eadf8c737a6128827a1e36058fba237f1d2",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f430.svg"
+    },
+    {
+      "id": "hamster",
+      "path": "public/pets/hamster.svg",
+      "sha256": "de2c5a5ca1be8fa8f768efee6b1ced41e7c6152671a207d58f077a24ecfa0cb3",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f439.svg"
+    },
+    {
+      "id": "bear",
+      "path": "public/pets/bear.svg",
+      "sha256": "01203c85604edcc900adab2c45324174e6771db767345d53aebd0469a4c21a5a",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f43b.svg"
+    },
+    {
+      "id": "panda",
+      "path": "public/pets/panda.svg",
+      "sha256": "f62d0a2b082c192743e4ea6e3ec841c76efb17fe882c068e00d5264e9ad42128",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f43c.svg"
+    },
+    {
+      "id": "fox",
+      "path": "public/pets/fox.svg",
+      "sha256": "5b5b42dd21db3a10ad01b079ccd22da94aa5a00a216fcef3052020354f6a5580",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f98a.svg"
+    },
+    {
+      "id": "raccoon",
+      "path": "public/pets/raccoon.svg",
+      "sha256": "679a3349c5303709e8f78027814511a4c1fa1a4035524ea52b367210df832fe5",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f99d.svg"
+    },
+    {
+      "id": "tiger",
+      "path": "public/pets/tiger.svg",
+      "sha256": "7a07089eeed2d819b151171845cb6f62f9e601b95c5e4793e7f08fb6a6d9b833",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f42f.svg"
+    },
+    {
+      "id": "lion",
+      "path": "public/pets/lion.svg",
+      "sha256": "bd269f15a1e303fda5c87a4ff92f3e981a4ed5c4eab175393a73897d714c5f84",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f981.svg"
+    },
+    {
+      "id": "monkey",
+      "path": "public/pets/monkey.svg",
+      "sha256": "55809bf65ad9a14eabacbe3a52952f2257c9e16ab81a7cd059996222e4fab7d3",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f435.svg"
+    },
+    {
+      "id": "koala",
+      "path": "public/pets/koala.svg",
+      "sha256": "3248d764a53f410897bd0742e4e87603e122d9130b1d54a2fdba36f001970be5",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f428.svg"
+    },
+    {
+      "id": "sloth",
+      "path": "public/pets/sloth.svg",
+      "sha256": "dd2fa94f90aed2fe8923ee0e7b0e4666c8aa5591d86cd6a52bdb2be15b652436",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9a5.svg"
+    },
+    {
+      "id": "otter",
+      "path": "public/pets/otter.svg",
+      "sha256": "d4400baf49fb861405b3a05b33969384a396d2451bbc5b7d07b158c64aaab2e3",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9a6.svg"
+    },
+    {
+      "id": "penguin",
+      "path": "public/pets/penguin.svg",
+      "sha256": "68dc119e054a8660c1d0e7ee999b649be22309e050a7f68ba9458f36eb2db489",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f427.svg"
+    },
+    {
+      "id": "frog",
+      "path": "public/pets/frog.svg",
+      "sha256": "82f93e8eec264c4c0f1c932e61b80735904d8f853cbfabd80965576deb827d41",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f438.svg"
+    },
+    {
+      "id": "turtle",
+      "path": "public/pets/turtle.svg",
+      "sha256": "c79bb7aa13c847aead252a730ab44f5e631d8409569717b963d1f0f476252342",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f422.svg"
+    },
+    {
+      "id": "dolphin",
+      "path": "public/pets/dolphin.svg",
+      "sha256": "94eba04777cdb147a9359132effa6bf8b0ebccd8c08ba1a6eec4e17e5acd2ac6",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f42c.svg"
+    },
+    {
+      "id": "whale",
+      "path": "public/pets/whale.svg",
+      "sha256": "28d63fec48ab0c89355c23de6727b6fe04de522a4760f9cfa8361f7de40a745d",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f433.svg"
+    },
+    {
+      "id": "octopus",
+      "path": "public/pets/octopus.svg",
+      "sha256": "92d125d9c4c2d7e7d8ff450d0fb1cd80c089804fa06663cf1e12ac29ed173c54",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f419.svg"
+    },
+    {
+      "id": "hedgehog",
+      "path": "public/pets/hedgehog.svg",
+      "sha256": "f0e84b08ea2056f50c9f63d4296e8c824e100fad65ceec9c62b388f7a0e9b86d",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f994.svg"
+    },
+    {
+      "id": "horse",
+      "path": "public/pets/horse.svg",
+      "sha256": "34f4c592c77acedc68f523aedd30c7d1cf04937e722db1956b46e731b6190189",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f434.svg"
+    },
+    {
+      "id": "mouse",
+      "path": "public/pets/mouse.svg",
+      "sha256": "e0cd07ccfa1798bc34bed1b77c0f8ef6492b9578c2805bac75d89b7a8a608c68",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f42d.svg"
+    },
+    {
+      "id": "parrot",
+      "path": "public/pets/parrot.svg",
+      "sha256": "6ca5357a83bea09872817fb4f6f24f0b287e9f5dff221f0e6be733a342a84c5f",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f99c.svg"
+    },
+    {
+      "id": "ghost",
+      "path": "public/pets/ghost.svg",
+      "sha256": "ee4d2dd709cbc10144ebc970d0d67f011b415cd9dee8ac8676625b1336ca10a9",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f47b.svg"
+    },
+    {
+      "id": "goblin",
+      "path": "public/pets/goblin.svg",
+      "sha256": "7413fb3c6aa8dc0609f1ab38a93d6853ee77978b6263b8c955fabf6525493d9f",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f47a.svg"
+    },
+    {
+      "id": "ogre",
+      "path": "public/pets/ogre.svg",
+      "sha256": "42df68ae2524528bf5b22f71b726909c67c1f10a5396ab19b3479b47a207196e",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f479.svg"
+    },
+    {
+      "id": "clown",
+      "path": "public/pets/clown.svg",
+      "sha256": "af994faab9784136d88fe8ed524dabd98062143cbd87314eec1a14d8f967637c",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f921.svg"
+    },
+    {
+      "id": "robot",
+      "path": "public/pets/robot.svg",
+      "sha256": "20e5f9466f9c909d9cdf67a83af252df198ba686c57cfc0271afab9d48cee699",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f916.svg"
+    },
+    {
+      "id": "zombie",
+      "path": "public/pets/zombie.svg",
+      "sha256": "9a951ee398a0d6d62c75da9df7d9b86d84fe421f20c3e1af8c49ebddd736d1f4",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9df.svg"
+    },
+    {
+      "id": "pixel-cat",
+      "path": "public/pets/pixel-cat.png",
+      "sha256": "536beb584cb8e894615262dc5342dc13f18f7fe21f4657a936dc559b99031b4a",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f431.png"
+    },
+    {
+      "id": "pixel-dog",
+      "path": "public/pets/pixel-dog.png",
+      "sha256": "ac8393e853a619d8cd2b502abb1cee1f79af97fd511b24f0a7cf99d102b2d02f",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f436.png"
+    },
+    {
+      "id": "pixel-rabbit",
+      "path": "public/pets/pixel-rabbit.png",
+      "sha256": "4d45aea6b95575c5036a370fe38bc00280016f8217826c71315b73b593742eec",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f430.png"
+    },
+    {
+      "id": "pixel-panda",
+      "path": "public/pets/pixel-panda.png",
+      "sha256": "e8530392ad4f41ab41a4f8264c080c11b1f3221dba5e0e29ee10ba74f3b02fba",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f43c.png"
+    },
+    {
+      "id": "pixel-fox",
+      "path": "public/pets/pixel-fox.png",
+      "sha256": "8bff86f630984045bf6f6d61075d03c8edc7193c5417da21fdc505755d86e4bf",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f98a.png"
+    },
+    {
+      "id": "pixel-frog",
+      "path": "public/pets/pixel-frog.png",
+      "sha256": "582b60e80a006458e7419ae6983882ce0567bc97eaef67167ece2c08167e950d",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f438.png"
+    },
+    {
+      "id": "pixel-turtle",
+      "path": "public/pets/pixel-turtle.png",
+      "sha256": "7902c3df616ed718f67e1f57635972a6e758740f2ef55d8d6198ffd407b08d69",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f422.png"
+    },
+    {
+      "id": "pixel-bee",
+      "path": "public/pets/pixel-bee.png",
+      "sha256": "03abe41d61c97697e4de3e85b861c23faae068fec158e97816186422cee392e6",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f41d.png"
+    },
+    {
+      "id": "pixel-snail",
+      "path": "public/pets/pixel-snail.png",
+      "sha256": "0c06f18c36589306325f9cbeb1bbc790ac49ebee8ea1a9627ffb3ca5782de817",
+      "sourceUrl": "https://raw.githubusercontent.com/jdecked/twemoji/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f40c.png"
+    }
+  ]
+}

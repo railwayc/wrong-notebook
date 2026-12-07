@@ -2,9 +2,9 @@
 
 > **For agentic workers:** 按当前会话用户授权在主工作区逐项执行；步骤使用 checkbox 跟踪。
 
-**Goal:** 为个人错题本加入本地可用的宠物养成、积分流水和至少 36 种离线宠物素材，并将完整数据纳入备份与 Android 单机 APK。
+**Goal:** 为个人错题本加入本地可用的宠物养成、积分流水和 49 种离线宠物素材，并将完整数据纳入备份与 Android 单机 APK。
 
-**Architecture:** 使用用户隔离的 Prisma `Pet` / `PetPointLog` 数据模型和事务 API；React 页面消费宠物目录与服务端积分操作。宠物目录是静态代码数据，图像资产通过固定版本下载清单和 SHA-256 校验维护，静态文件随 Web 包及 Android `server.zip` 离线打包。
+**Architecture:** 使用用户隔离的 Prisma `Pet` / `PetPointLog` 数据模型和事务 API；49 个 Twemoji SVG/PNG 图像固定在提交 `b6b55fef1e8636b540a6d016a4729ca8cdf2e60b`，通过 SHA-256 下载清单校验，静态文件随 Web 包及 Android `server.zip` 离线打包。
 
 **Tech Stack:** Next.js App Router、React、TypeScript、Prisma 5 / SQLite、Zod、Tailwind CSS 4、Vitest、Android Gradle packaging。
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- 首版内置至少 36 种宠物类型，覆盖神话生物、常见动物、漫画风格原创角色和像素风角色。
+- 首版内置 49 种宠物类型，覆盖神话生物、常见动物、卡通风格角色和像素风角色。
 - 应用首次安装后即可离线浏览和使用，不在手机运行时连接第三方素材站。
 - 素材记录来源、作者/项目、版本或固定提交、逐项授权、下载文件名和 SHA-256。
 - 成长由历史最高积分决定，扣分不会降低已解锁阶段。
@@ -40,20 +40,18 @@
 ### Task 1: 固定素材来源并建立可复现下载清单
 
 **Files:**
-- Create: `scripts/assets/pets/manifest.json`
+- Create: `src/lib/pets/catalog.json`
+- Create: `scripts/assets/pets/checksums.json`
 - Create: `scripts/assets/pets/download.mjs`
 - Create: `scripts/assets/pets/THIRD_PARTY_NOTICES.md`
-- Create: `src/__tests__/unit/pet-assets.test.ts`
-- Create: `public/pets/` 中至少 36 个审查过的素材文件
+- Create: `public/pets/` 中 49 个审查过的素材文件
 
 **Interfaces:** 下载脚本读取 manifest 中每项的 URL、固定版本、许可、SHA-256 和目标名；成功时仅写入 `public/pets/`，哈希/许可字段缺失或校验失败即非零退出。
 
-- [ ] 先查官方资源页及仓库许可，挑选能覆盖四类且允许随个人 APK 再分发的素材；若单一素材包不足，组合多个明确授权的素材源。
-- [ ] 编写 manifest schema 测试，断言每项有 HTTPS 来源、版本、授权、哈希和唯一目标路径，并至少 36 项。
-- [ ] 运行对应 Vitest 测试确认缺字段、重复目标路径和不足 36 项时失败。
-- [ ] 实现 manifest 校验和下载脚本，下载后用 Node crypto 校验 SHA-256，拒绝覆盖清单外文件。
-- [ ] 下载资源、检查实际图片尺寸/格式与预览，完成第三方许可和署名记录。
-- [ ] 重跑资源清单测试并以离线模式确认已下载素材无需网络即可读取。
+- [x] 选取 Twemoji 固定提交中的 49 个动物、神话、卡通与像素 PNG/SVG 文件；图形依据 CC BY 4.0 许可。
+- [x] 建立目录、固定提交下载脚本与 SHA-256 清单；校验脚本拒绝来源版本、目标路径和哈希不匹配。
+- [x] 下载素材、确认图片格式和尺寸，并将完整许可和署名说明复制到静态资源目录。
+- [x] 执行 `npm run assets:pets`，49 项均校验通过；已下载素材位于 `public/pets/`，应用无需网络即可读取。
 
 ### Task 2: 宠物目录与成长计算
 

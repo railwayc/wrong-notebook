@@ -53,6 +53,35 @@ model User {
   examAnswerSheets ExamAnswerSheet[]
   notebookShares NotebookShare[] @relation("NotebookShareMember")
   invitedNotebookShares NotebookShare[] @relation("NotebookShareInviter")
+  pets Pet[]
+}
+
+model Pet {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  species   String
+  points    Int      @default(0)
+  maxPoints Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  pointLogs PetPointLog[]
+
+  @@index([userId, createdAt])
+}
+
+model PetPointLog {
+  id        String   @id @default(cuid())
+  petId     String
+  pet       Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+  delta     Int
+  reason    String
+  category  String?
+  requestId String   @unique
+  createdAt DateTime @default(now())
+
+  @@index([petId, createdAt])
 }
 
 /// 全站共享的真题库：共享题库包或本地题库文件的结构化副本，独立于错题本，所有账号共用

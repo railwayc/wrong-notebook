@@ -155,6 +155,8 @@ PDF 导入的浏览器端解析需要 pdfjs-dist 的 CMap 与标准字体数据�
 - 安卓 Prisma 引擎：Prisma 不提供安卓版本，`build-android-prisma-engines.sh` 按项目安装的 Prisma 版本下载对应提交的 prisma-engines 源码，用 Android NDK（`ANDROID_NDK_HOME`）和 rustup 交叉编译查询引擎与迁移引擎，约需 15–30 分钟。输出目录默认 `dist/android-prisma-engines`，可用 `ANDROID_PRISMA_ENGINES_DIR` 指定。
 - `patchelf`（可用 `PATCHELF` 指定路径）、`zip` 和 `curl`。
 
+宠物养成的 49 种插画已随应用源码提交，并进入 Android 单机版服务端包；安装后可离线选择，无需再从手机连接素材站。插画来源和 CC BY 4.0 许可说明见应用「宠物」页面底部。
+
 个人使用时，可以只给单机 APK 显式内置固定版本的 [cn-math-taxonomy](https://github.com/xiaoyang111222/cn-math-taxonomy) 知识点与题库（需先准备好 `dist/bundle`）：
 
 ```bash

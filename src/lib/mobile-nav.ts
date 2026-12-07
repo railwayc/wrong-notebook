@@ -1,5 +1,5 @@
 /** 手机底部导航栏第 4 个入口。 */
-export const MOBILE_NAV_FOURTH_OPTIONS = ["exams", "review"] as const;
+export const MOBILE_NAV_FOURTH_OPTIONS = ["exams", "review", "pets"] as const;
 
 export type MobileNavFourth = (typeof MOBILE_NAV_FOURTH_OPTIONS)[number];
 

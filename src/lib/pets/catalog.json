@@ -1,0 +1,647 @@
+{
+  "source": {
+    "project": "jdecked/twemoji",
+    "commit": "b6b55fef1e8636b540a6d016a4729ca8cdf2e60b",
+    "graphicsLicense": "CC-BY-4.0",
+    "licenseUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/LICENSE-GRAPHICS"
+  },
+  "items": [
+    {
+      "id": "unicorn",
+      "name": {
+        "zh": "独角兽",
+        "en": "Unicorn"
+      },
+      "category": "mythical",
+      "emoji": "🦄",
+      "format": "svg",
+      "codepoint": "1f984",
+      "asset": "/pets/unicorn.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f984.svg"
+    },
+    {
+      "id": "dragon",
+      "name": {
+        "zh": "龙",
+        "en": "Dragon"
+      },
+      "category": "mythical",
+      "emoji": "🐉",
+      "format": "svg",
+      "codepoint": "1f409",
+      "asset": "/pets/dragon.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f409.svg"
+    },
+    {
+      "id": "dragon-face",
+      "name": {
+        "zh": "龙宝宝",
+        "en": "Dragonling"
+      },
+      "category": "mythical",
+      "emoji": "🐲",
+      "format": "svg",
+      "codepoint": "1f432",
+      "asset": "/pets/dragon-face.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f432.svg"
+    },
+    {
+      "id": "merperson",
+      "name": {
+        "zh": "人鱼",
+        "en": "Merperson"
+      },
+      "category": "mythical",
+      "emoji": "🧜",
+      "format": "svg",
+      "codepoint": "1f9dc",
+      "asset": "/pets/merperson.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9dc.svg"
+    },
+    {
+      "id": "fairy",
+      "name": {
+        "zh": "精灵",
+        "en": "Fairy"
+      },
+      "category": "mythical",
+      "emoji": "🧚",
+      "format": "svg",
+      "codepoint": "1f9da",
+      "asset": "/pets/fairy.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9da.svg"
+    },
+    {
+      "id": "genie",
+      "name": {
+        "zh": "精怪",
+        "en": "Genie"
+      },
+      "category": "mythical",
+      "emoji": "🧞",
+      "format": "svg",
+      "codepoint": "1f9de",
+      "asset": "/pets/genie.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9de.svg"
+    },
+    {
+      "id": "vampire",
+      "name": {
+        "zh": "吸血鬼",
+        "en": "Vampire"
+      },
+      "category": "mythical",
+      "emoji": "🧛",
+      "format": "svg",
+      "codepoint": "1f9db",
+      "asset": "/pets/vampire.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9db.svg"
+    },
+    {
+      "id": "elf",
+      "name": {
+        "zh": "精灵族",
+        "en": "Elf"
+      },
+      "category": "mythical",
+      "emoji": "🧝",
+      "format": "svg",
+      "codepoint": "1f9dd",
+      "asset": "/pets/elf.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9dd.svg"
+    },
+    {
+      "id": "alien",
+      "name": {
+        "zh": "外星伙伴",
+        "en": "Alien"
+      },
+      "category": "mythical",
+      "emoji": "👽",
+      "format": "svg",
+      "codepoint": "1f47d",
+      "asset": "/pets/alien.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f47d.svg"
+    },
+    {
+      "id": "alien-monster",
+      "name": {
+        "zh": "星际怪兽",
+        "en": "Space Monster"
+      },
+      "category": "mythical",
+      "emoji": "👾",
+      "format": "svg",
+      "codepoint": "1f47e",
+      "asset": "/pets/alien-monster.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f47e.svg"
+    },
+    {
+      "id": "cat",
+      "name": {
+        "zh": "猫咪",
+        "en": "Cat"
+      },
+      "category": "animal",
+      "emoji": "🐱",
+      "format": "svg",
+      "codepoint": "1f431",
+      "asset": "/pets/cat.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f431.svg"
+    },
+    {
+      "id": "dog",
+      "name": {
+        "zh": "小狗",
+        "en": "Dog"
+      },
+      "category": "animal",
+      "emoji": "🐶",
+      "format": "svg",
+      "codepoint": "1f436",
+      "asset": "/pets/dog.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f436.svg"
+    },
+    {
+      "id": "rabbit",
+      "name": {
+        "zh": "兔子",
+        "en": "Rabbit"
+      },
+      "category": "animal",
+      "emoji": "🐰",
+      "format": "svg",
+      "codepoint": "1f430",
+      "asset": "/pets/rabbit.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f430.svg"
+    },
+    {
+      "id": "hamster",
+      "name": {
+        "zh": "仓鼠",
+        "en": "Hamster"
+      },
+      "category": "animal",
+      "emoji": "🐹",
+      "format": "svg",
+      "codepoint": "1f439",
+      "asset": "/pets/hamster.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f439.svg"
+    },
+    {
+      "id": "bear",
+      "name": {
+        "zh": "小熊",
+        "en": "Bear"
+      },
+      "category": "animal",
+      "emoji": "🐻",
+      "format": "svg",
+      "codepoint": "1f43b",
+      "asset": "/pets/bear.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f43b.svg"
+    },
+    {
+      "id": "panda",
+      "name": {
+        "zh": "熊猫",
+        "en": "Panda"
+      },
+      "category": "animal",
+      "emoji": "🐼",
+      "format": "svg",
+      "codepoint": "1f43c",
+      "asset": "/pets/panda.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f43c.svg"
+    },
+    {
+      "id": "fox",
+      "name": {
+        "zh": "狐狸",
+        "en": "Fox"
+      },
+      "category": "animal",
+      "emoji": "🦊",
+      "format": "svg",
+      "codepoint": "1f98a",
+      "asset": "/pets/fox.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f98a.svg"
+    },
+    {
+      "id": "raccoon",
+      "name": {
+        "zh": "浣熊",
+        "en": "Raccoon"
+      },
+      "category": "animal",
+      "emoji": "🦝",
+      "format": "svg",
+      "codepoint": "1f99d",
+      "asset": "/pets/raccoon.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f99d.svg"
+    },
+    {
+      "id": "tiger",
+      "name": {
+        "zh": "老虎",
+        "en": "Tiger"
+      },
+      "category": "animal",
+      "emoji": "🐯",
+      "format": "svg",
+      "codepoint": "1f42f",
+      "asset": "/pets/tiger.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f42f.svg"
+    },
+    {
+      "id": "lion",
+      "name": {
+        "zh": "狮子",
+        "en": "Lion"
+      },
+      "category": "animal",
+      "emoji": "🦁",
+      "format": "svg",
+      "codepoint": "1f981",
+      "asset": "/pets/lion.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f981.svg"
+    },
+    {
+      "id": "monkey",
+      "name": {
+        "zh": "猴子",
+        "en": "Monkey"
+      },
+      "category": "animal",
+      "emoji": "🐵",
+      "format": "svg",
+      "codepoint": "1f435",
+      "asset": "/pets/monkey.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f435.svg"
+    },
+    {
+      "id": "koala",
+      "name": {
+        "zh": "考拉",
+        "en": "Koala"
+      },
+      "category": "animal",
+      "emoji": "🐨",
+      "format": "svg",
+      "codepoint": "1f428",
+      "asset": "/pets/koala.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f428.svg"
+    },
+    {
+      "id": "sloth",
+      "name": {
+        "zh": "树懒",
+        "en": "Sloth"
+      },
+      "category": "animal",
+      "emoji": "🦥",
+      "format": "svg",
+      "codepoint": "1f9a5",
+      "asset": "/pets/sloth.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9a5.svg"
+    },
+    {
+      "id": "otter",
+      "name": {
+        "zh": "水獭",
+        "en": "Otter"
+      },
+      "category": "animal",
+      "emoji": "🦦",
+      "format": "svg",
+      "codepoint": "1f9a6",
+      "asset": "/pets/otter.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9a6.svg"
+    },
+    {
+      "id": "penguin",
+      "name": {
+        "zh": "企鹅",
+        "en": "Penguin"
+      },
+      "category": "animal",
+      "emoji": "🐧",
+      "format": "svg",
+      "codepoint": "1f427",
+      "asset": "/pets/penguin.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f427.svg"
+    },
+    {
+      "id": "frog",
+      "name": {
+        "zh": "青蛙",
+        "en": "Frog"
+      },
+      "category": "animal",
+      "emoji": "🐸",
+      "format": "svg",
+      "codepoint": "1f438",
+      "asset": "/pets/frog.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f438.svg"
+    },
+    {
+      "id": "turtle",
+      "name": {
+        "zh": "乌龟",
+        "en": "Turtle"
+      },
+      "category": "animal",
+      "emoji": "🐢",
+      "format": "svg",
+      "codepoint": "1f422",
+      "asset": "/pets/turtle.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f422.svg"
+    },
+    {
+      "id": "dolphin",
+      "name": {
+        "zh": "海豚",
+        "en": "Dolphin"
+      },
+      "category": "animal",
+      "emoji": "🐬",
+      "format": "svg",
+      "codepoint": "1f42c",
+      "asset": "/pets/dolphin.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f42c.svg"
+    },
+    {
+      "id": "whale",
+      "name": {
+        "zh": "鲸鱼",
+        "en": "Whale"
+      },
+      "category": "animal",
+      "emoji": "🐳",
+      "format": "svg",
+      "codepoint": "1f433",
+      "asset": "/pets/whale.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f433.svg"
+    },
+    {
+      "id": "octopus",
+      "name": {
+        "zh": "章鱼",
+        "en": "Octopus"
+      },
+      "category": "animal",
+      "emoji": "🐙",
+      "format": "svg",
+      "codepoint": "1f419",
+      "asset": "/pets/octopus.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f419.svg"
+    },
+    {
+      "id": "hedgehog",
+      "name": {
+        "zh": "刺猬",
+        "en": "Hedgehog"
+      },
+      "category": "animal",
+      "emoji": "🦔",
+      "format": "svg",
+      "codepoint": "1f994",
+      "asset": "/pets/hedgehog.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f994.svg"
+    },
+    {
+      "id": "horse",
+      "name": {
+        "zh": "小马",
+        "en": "Horse"
+      },
+      "category": "animal",
+      "emoji": "🐴",
+      "format": "svg",
+      "codepoint": "1f434",
+      "asset": "/pets/horse.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f434.svg"
+    },
+    {
+      "id": "mouse",
+      "name": {
+        "zh": "小老鼠",
+        "en": "Mouse"
+      },
+      "category": "animal",
+      "emoji": "🐭",
+      "format": "svg",
+      "codepoint": "1f42d",
+      "asset": "/pets/mouse.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f42d.svg"
+    },
+    {
+      "id": "parrot",
+      "name": {
+        "zh": "鹦鹉",
+        "en": "Parrot"
+      },
+      "category": "animal",
+      "emoji": "🦜",
+      "format": "svg",
+      "codepoint": "1f99c",
+      "asset": "/pets/parrot.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f99c.svg"
+    },
+    {
+      "id": "ghost",
+      "name": {
+        "zh": "幽灵",
+        "en": "Ghost"
+      },
+      "category": "toon",
+      "emoji": "👻",
+      "format": "svg",
+      "codepoint": "1f47b",
+      "asset": "/pets/ghost.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f47b.svg"
+    },
+    {
+      "id": "goblin",
+      "name": {
+        "zh": "哥布林",
+        "en": "Goblin"
+      },
+      "category": "toon",
+      "emoji": "👺",
+      "format": "svg",
+      "codepoint": "1f47a",
+      "asset": "/pets/goblin.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f47a.svg"
+    },
+    {
+      "id": "ogre",
+      "name": {
+        "zh": "食人魔",
+        "en": "Ogre"
+      },
+      "category": "toon",
+      "emoji": "👹",
+      "format": "svg",
+      "codepoint": "1f479",
+      "asset": "/pets/ogre.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f479.svg"
+    },
+    {
+      "id": "clown",
+      "name": {
+        "zh": "小丑",
+        "en": "Clown"
+      },
+      "category": "toon",
+      "emoji": "🤡",
+      "format": "svg",
+      "codepoint": "1f921",
+      "asset": "/pets/clown.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f921.svg"
+    },
+    {
+      "id": "robot",
+      "name": {
+        "zh": "机器人",
+        "en": "Robot"
+      },
+      "category": "toon",
+      "emoji": "🤖",
+      "format": "svg",
+      "codepoint": "1f916",
+      "asset": "/pets/robot.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f916.svg"
+    },
+    {
+      "id": "zombie",
+      "name": {
+        "zh": "僵尸",
+        "en": "Zombie"
+      },
+      "category": "toon",
+      "emoji": "🧟",
+      "format": "svg",
+      "codepoint": "1f9df",
+      "asset": "/pets/zombie.svg",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg/1f9df.svg"
+    },
+    {
+      "id": "pixel-cat",
+      "name": {
+        "zh": "像素猫咪",
+        "en": "Pixel Cat"
+      },
+      "category": "pixel",
+      "emoji": "🐱",
+      "format": "png",
+      "codepoint": "1f431",
+      "asset": "/pets/pixel-cat.png",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f431.png"
+    },
+    {
+      "id": "pixel-dog",
+      "name": {
+        "zh": "像素小狗",
+        "en": "Pixel Dog"
+      },
+      "category": "pixel",
+      "emoji": "🐶",
+      "format": "png",
+      "codepoint": "1f436",
+      "asset": "/pets/pixel-dog.png",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f436.png"
+    },
+    {
+      "id": "pixel-rabbit",
+      "name": {
+        "zh": "像素兔子",
+        "en": "Pixel Rabbit"
+      },
+      "category": "pixel",
+      "emoji": "🐰",
+      "format": "png",
+      "codepoint": "1f430",
+      "asset": "/pets/pixel-rabbit.png",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f430.png"
+    },
+    {
+      "id": "pixel-panda",
+      "name": {
+        "zh": "像素熊猫",
+        "en": "Pixel Panda"
+      },
+      "category": "pixel",
+      "emoji": "🐼",
+      "format": "png",
+      "codepoint": "1f43c",
+      "asset": "/pets/pixel-panda.png",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f43c.png"
+    },
+    {
+      "id": "pixel-fox",
+      "name": {
+        "zh": "像素狐狸",
+        "en": "Pixel Fox"
+      },
+      "category": "pixel",
+      "emoji": "🦊",
+      "format": "png",
+      "codepoint": "1f98a",
+      "asset": "/pets/pixel-fox.png",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f98a.png"
+    },
+    {
+      "id": "pixel-frog",
+      "name": {
+        "zh": "像素青蛙",
+        "en": "Pixel Frog"
+      },
+      "category": "pixel",
+      "emoji": "🐸",
+      "format": "png",
+      "codepoint": "1f438",
+      "asset": "/pets/pixel-frog.png",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f438.png"
+    },
+    {
+      "id": "pixel-turtle",
+      "name": {
+        "zh": "像素乌龟",
+        "en": "Pixel Turtle"
+      },
+      "category": "pixel",
+      "emoji": "🐢",
+      "format": "png",
+      "codepoint": "1f422",
+      "asset": "/pets/pixel-turtle.png",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f422.png"
+    },
+    {
+      "id": "pixel-bee",
+      "name": {
+        "zh": "像素蜜蜂",
+        "en": "Pixel Bee"
+      },
+      "category": "pixel",
+      "emoji": "🐝",
+      "format": "png",
+      "codepoint": "1f41d",
+      "asset": "/pets/pixel-bee.png",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f41d.png"
+    },
+    {
+      "id": "pixel-snail",
+      "name": {
+        "zh": "像素蜗牛",
+        "en": "Pixel Snail"
+      },
+      "category": "pixel",
+      "emoji": "🐌",
+      "format": "png",
+      "codepoint": "1f40c",
+      "asset": "/pets/pixel-snail.png",
+      "sourceUrl": "https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/72x72/1f40c.png"
+    }
+  ]
+}

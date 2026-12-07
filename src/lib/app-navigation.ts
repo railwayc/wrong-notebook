@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { BarChart3, BookOpen, CalendarCheck, FileText, LibraryBig, PlusCircle, Sparkles } from "lucide-react";
+import { BarChart3, BookOpen, CalendarCheck, FileText, LibraryBig, PawPrint, PlusCircle, Sparkles } from "lucide-react";
 import type { translations } from "@/lib/translations";
 import { DEFAULT_MOBILE_NAV_FOURTH, isMobileNavFourth, type MobileNavFourth } from "@/lib/mobile-nav";
 
@@ -30,11 +30,12 @@ export const NAV_ITEMS: NavItem[] = [
     { key: "stats", href: "/stats", icon: BarChart3, match: (p) => p.startsWith("/stats") || p.startsWith("/tags") },
     { key: "exams", href: "/exams", icon: FileText, match: (p) => p.startsWith("/exams") },
     { key: "banks", href: "/banks", icon: LibraryBig, match: (p) => p.startsWith("/banks") },
+    { key: "pets", href: "/pets", icon: PawPrint, match: (p) => p.startsWith("/pets") },
 ];
 
 /** 按个人偏好生成手机底部标签栏；第 4 个入口默认为试卷。 */
 export function getMobileNavItems(fourth: MobileNavFourth = DEFAULT_MOBILE_NAV_FOURTH): NavItem[] {
-    const fourthItem = fourth === "review" ? NAV_ITEMS[3] : NAV_ITEMS[5];
+    const fourthItem = NAV_ITEMS.find((item) => item.key === fourth) ?? NAV_ITEMS[5];
     return [NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], fourthItem, NAV_ITEMS[4]];
 }
 

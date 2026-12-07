@@ -17,7 +17,7 @@ export function MobileNavPreferenceSetting() {
     const [message, setMessage] = useState<string | null>(null);
 
     const handleChange = async (value: string) => {
-        if (value !== "exams" && value !== "review") return;
+        if (value !== "exams" && value !== "review" && value !== "pets") return;
         const next = value as MobileNavFourth;
         setSaving(true);
         setMessage(null);
@@ -42,6 +42,7 @@ export function MobileNavPreferenceSetting() {
                 <SelectContent>
                     <SelectItem value="exams">{t.settings?.general?.mobileNavFourthOptions?.exams || "试卷"}</SelectItem>
                     <SelectItem value="review">{t.settings?.general?.mobileNavFourthOptions?.review || "复习"}</SelectItem>
+                    <SelectItem value="pets">{t.settings?.general?.mobileNavFourthOptions?.pets || "宠物"}</SelectItem>
                 </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">
