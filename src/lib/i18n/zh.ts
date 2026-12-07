@@ -19,7 +19,7 @@ export const zh = {
             names: ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级", "初一", "初二", "初三", "高一", "高二", "高三", "大一", "大二", "大三", "大四"],
         },
         pageTitle: {
-            base: "小马错题本",
+            base: "PeanutNote",
             home: "录入错题",
             addError: "录入错题",
             examPrint: "打印",
@@ -225,6 +225,10 @@ export const zh = {
             reasonPlaceholder: "填写原因…",
             amount: "分值",
             submit: "提交",
+            confirmScoreTitle: "确认积分操作",
+            confirmScoreBody: "将为宠物{delta}分，原因：{reason}。确认提交吗？",
+            cancel: "取消",
+            confirm: "确认提交",
             actions: { study: "学习", behavior: "行为", health: "健康", other: "其他" },
             shortcuts: {
                 morningReading: "早读打卡", correctAnswer: "答对问题", homeworkExcellent: "作业优秀", helpOthers: "乐于助人",
@@ -250,7 +254,7 @@ export const zh = {
             outdatedBrowser: "浏览器内核版本过旧（{version}），部分界面可能错位或显示异常。请升级浏览器后重新打开。",
         },
         app: {
-            title: "小马错题本",
+            title: "PeanutNote",
             subtitle: "AI 驱动的题目分析与智能复习",
             dragDrop: "拖拽图片到此处，或点击浏览",
             analyzing: "AI 正在分析...",
@@ -1179,7 +1183,7 @@ export const zh = {
                 title: "关于",
                 version: "当前版本",
                 github: "GitHub 仓库",
-                desc: "小马错题本 - AI 驱动的学习助手",
+                desc: "PeanutNote - AI 驱动的学习助手",
                 releaseNotes: "发行说明",
                 feedback: "问题反馈",
                 copyright: "© 2026 margrop · 基于 wttwins/wrong-notebook 扩展 · MIT 许可证",

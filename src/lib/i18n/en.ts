@@ -19,7 +19,7 @@ export const en = {
             names: ["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Junior High Grade 1", "Junior High Grade 2", "Junior High Grade 3", "Senior High Grade 1", "Senior High Grade 2", "Senior High Grade 3", "Freshman", "Sophomore", "Junior", "Senior"],
         },
         pageTitle: {
-            base: "PonyNote",
+            base: "PeanutNote",
             home: "Add Mistakes",
             addError: "Add Mistakes",
             examPrint: "Print",
@@ -225,6 +225,10 @@ export const en = {
             reasonPlaceholder: "Add a reason…",
             amount: "Points",
             submit: "Submit",
+            confirmScoreTitle: "Confirm point change",
+            confirmScoreBody: "Change this pet's score by {delta} points for: {reason}. Submit this change?",
+            cancel: "Cancel",
+            confirm: "Confirm",
             actions: { study: "Study", behavior: "Behavior", health: "Health", other: "Other" },
             shortcuts: {
                 morningReading: "Morning reading", correctAnswer: "Correct answer", homeworkExcellent: "Great homework", helpOthers: "Helped someone",
@@ -246,11 +250,11 @@ export const en = {
             dark: "Dark",
         },
         browserSupport: {
-            outdatedWebView: "The Android System WebView on this phone is outdated ({version}), so some screens may be misplaced or display incorrectly. Update \"Android System WebView\" in your app store, then reopen PonyNote.",
+            outdatedWebView: "The Android System WebView on this phone is outdated ({version}), so some screens may be misplaced or display incorrectly. Update \"Android System WebView\" in your app store, then reopen PeanutNote.",
             outdatedBrowser: "Your browser engine is outdated ({version}), so some screens may be misplaced or display incorrectly. Update your browser, then reopen this page.",
         },
         app: {
-            title: "PonyNote",
+            title: "PeanutNote",
             subtitle: "AI-powered analysis and intelligent review",
             dragDrop: "Drag and drop an image here, or click to browse",
             analyzing: "AI is analyzing...",
@@ -1179,7 +1183,7 @@ export const en = {
                 title: "About",
                 version: "Version",
                 github: "GitHub Repository",
-                desc: "PonyNote - AI-powered learning assistant",
+                desc: "PeanutNote - AI-powered learning assistant",
                 releaseNotes: "Release Notes",
                 feedback: "Feedback",
                 copyright: "© 2026 margrop · Based on wttwins/wrong-notebook · MIT License",
@@ -1781,7 +1785,7 @@ export const en = {
             seniorHigh: "Senior High",
             university: "University",
             login: {
-                title: "Login to PonyNote",
+                title: "Login to PeanutNote",
                 failed: "Login failed, please check your credentials",
                 tooManyAttempts: "Too many failed attempts. Please try again in 15 minutes.",
                 error: "An error occurred, please try again",

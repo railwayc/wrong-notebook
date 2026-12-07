@@ -5,10 +5,12 @@ import { BookOpen, Heart, Minus, Plus, Shield, Sparkles } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 type ShortcutId = keyof ReturnType<typeof useLanguage>["t"]["petGrowth"]["shortcuts"];
 interface Shortcut { id: ShortcutId; delta: number; category: string; icon: string }
-interface PetScorePanelProps { points: number; busy: boolean; onScore: (delta: number, reason: string, category: string | null) => Promise<void> }
+interface PendingScore { delta: number; reason: string; category: string | null; custom: boolean }
+interface PetScorePanelProps { points: number; busy: boolean; onScore: (delta: number, reason: string, category: string | null) => Promise<boolean> }
 
 const SHORTCUTS: Shortcut[] = [
     { id: "morningReading", delta: 1, category: "study", icon: "📖" },
@@ -39,15 +41,25 @@ export function PetScorePanel({ points, busy, onScore }: PetScorePanelProps) {
     const [direction, setDirection] = useState<1 | -1>(1);
     const [reason, setReason] = useState("");
     const [amount, setAmount] = useState(1);
+    const [pendingScore, setPendingScore] = useState<PendingScore | null>(null);
     const choices = SHORTCUTS.filter((shortcut) => group === "all" || shortcut.category === group);
     const rewards = choices.filter((shortcut) => shortcut.delta > 0);
     const deductions = choices.filter((shortcut) => shortcut.delta < 0);
 
     const submitCustom = async () => {
         if (!reason.trim() || amount < 1 || (direction < 0 && amount > points)) return;
-        await onScore(direction * amount, reason.trim(), null);
-        setReason("");
-        setAmount(1);
+        setPendingScore({ delta: direction * amount, reason: reason.trim(), category: null, custom: true });
+    };
+
+    const confirmScore = async () => {
+        if (!pendingScore) return;
+        const saved = await onScore(pendingScore.delta, pendingScore.reason, pendingScore.category);
+        if (!saved) return;
+        if (pendingScore.custom) {
+            setReason("");
+            setAmount(1);
+        }
+        setPendingScore(null);
     };
 
     return (
@@ -70,9 +82,25 @@ export function PetScorePanel({ points, busy, onScore }: PetScorePanelProps) {
             </div>
             <div className="space-y-4">
                 <CustomScoreCard direction={direction} points={points} reason={reason} amount={amount} setReason={setReason} setAmount={setAmount} busy={busy} onDirection={setDirection} onSubmit={submitCustom} />
-                <ShortcutGroup title={t.petGrowth.addPoints} shortcuts={rewards} busy={busy} points={points} onScore={onScore} />
-                <ShortcutGroup title={t.petGrowth.deductPoints} shortcuts={deductions} busy={busy} points={points} onScore={onScore} />
+                <ShortcutGroup title={t.petGrowth.addPoints} shortcuts={rewards} busy={busy} points={points} onScore={(delta, why, category) => setPendingScore({ delta, reason: why, category, custom: false })} />
+                <ShortcutGroup title={t.petGrowth.deductPoints} shortcuts={deductions} busy={busy} points={points} onScore={(delta, why, category) => setPendingScore({ delta, reason: why, category, custom: false })} />
             </div>
+            <Dialog open={pendingScore !== null} onOpenChange={(open) => { if (!open && !busy) setPendingScore(null); }}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>{t.petGrowth.confirmScoreTitle}</DialogTitle>
+                        <DialogDescription>
+                            {pendingScore && t.petGrowth.confirmScoreBody
+                                .replace("{delta}", `${pendingScore.delta > 0 ? "+" : ""}${pendingScore.delta}`)
+                                .replace("{reason}", pendingScore.reason)}
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter>
+                        <Button type="button" variant="outline" disabled={busy} onClick={() => setPendingScore(null)}>{t.petGrowth.cancel}</Button>
+                        <Button type="button" disabled={busy} onClick={() => void confirmScore()}>{t.petGrowth.confirm}</Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </section>
     );
 }
@@ -82,7 +110,7 @@ function ShortcutGroup({ title, shortcuts, busy, points, onScore }: {
     shortcuts: Shortcut[];
     busy: boolean;
     points: number;
-    onScore: PetScorePanelProps["onScore"];
+    onScore: (delta: number, reason: string, category: string | null) => void;
 }) {
     const { t } = useLanguage();
     if (shortcuts.length === 0) return null;

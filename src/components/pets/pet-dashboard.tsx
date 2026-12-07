@@ -73,8 +73,8 @@ export function PetDashboard() {
         setFeedback(t.petGrowth.created);
     };
 
-    const recordScore = async (delta: number, reason: string, category: string | null) => {
-        if (!selected) return;
+    const recordScore = async (delta: number, reason: string, category: string | null): Promise<boolean> => {
+        if (!selected) return false;
         setBusy(true);
         setFeedback("");
         try {
@@ -91,8 +91,10 @@ export function PetDashboard() {
                 items: [result.log!, ...(current?.petId === selected.id ? current.items : [])].slice(0, 30),
             }));
             setFeedback(t.petGrowth.saved);
+            return true;
         } catch {
             setFeedback(t.petGrowth.requestFailed);
+            return false;
         } finally {
             setBusy(false);
         }
