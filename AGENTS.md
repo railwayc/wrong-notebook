@@ -87,6 +87,12 @@ bash scripts/ci.sh          # 完整 CI（要求 Node.js 22 及以上，含生�
 - 测试失败先修复再重跑；不要为通过测试而删除或弱化断言。
 - 除非用户要求或运行完整 CI，不主动执行 `npm run build`。
 
+## Android APK 版本
+
+- 本地运行 `node scripts/package/build.mjs android` 时，默认版本名直接取当天日期（本地时区），不依赖 `package.json`；无需为了刷新 APK 修改全局 `package.json` 版本。
+- 显式传入 `--version` 或设置 `PACKAGE_VERSION` 时按指定版本构建；发布工作流必须继续使用标签版本，确保正式发布版本可复现。
+- 构建 APK 时检查输出日志中的 `versionCode` 和文件名日期，确认它们对应目标版本；Android `versionCode` 必须高于已安装包，否则手机会拒绝更新。
+
 ## 导入导出同步
 
 任何新增或修改以下项目时，必须同步检查并更新导入导出：

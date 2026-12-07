@@ -15,7 +15,8 @@
  *                                                          打包安卓 APK（需要 Android SDK 和 Gradle）：单机版内置服务端，
  *                                                          需先构建 dist/bundle 和安卓 Prisma 引擎；客户端版连接已部署的服务器
  *
- * 版本号依次取 --version、环境变量 PACKAGE_VERSION、package.json。
+ * Android 本地构建默认使用当天日期；显式 --version / PACKAGE_VERSION 优先。
+ * 其他安装包版本号依次取 --version、环境变量 PACKAGE_VERSION、package.json。
  * Prisma 引擎与当前构建机平台一致，因此桌面端、飞牛OS 和原生服务端安装包需在目标平台上构建（见 .github/workflows/packages.yml）。
  * 群晖/威联通套件只管理 Docker 容器，使用 noarch 包，不依赖构建机架构。
  */
@@ -38,7 +39,12 @@ const rootPkg = readJson(path.join(ROOT, 'package.json'));
 
 const [command, ...rest] = process.argv.slice(2);
 const flags = parseFlags(rest);
-const version = String(flags.version || process.env.PACKAGE_VERSION || rootPkg.version).replace(/^v/, '');
+const explicitVersion = flags.version || process.env.PACKAGE_VERSION;
+const version = String(explicitVersion || (command === 'android' ? currentDateVersion() : rootPkg.version)).replace(/^v/, '');
+
+function currentDateVersion(date = new Date()) {
+    return `${date.getFullYear()}.${date.getMonth() + 1}.${date.getDate()}`;
+}
 
 function parseFlags(args) {
     const out = { _: [] };
