@@ -60,7 +60,7 @@ describe("app-navigation", () => {
 
     it("手机底部导航默认使用试卷入口", () => {
         expect(DEFAULT_MOBILE_NAV_FOURTH).toBe("exams");
-        expect(MOBILE_NAV_ITEMS.map((item) => item.key)).toEqual(["home", "notebooks", "practice", "exams", "stats"]);
+        expect(MOBILE_NAV_ITEMS.map((item) => item.key)).toEqual(["home", "notebooks", "practice", "exams", "stats", "pets"]);
         // 底部各项均来自完整导航列表（href、图标一致）
         for (const item of MOBILE_NAV_ITEMS) {
             const source = NAV_ITEMS.find((nav) => nav.key === item.key);
@@ -72,7 +72,7 @@ describe("app-navigation", () => {
 
     it("手机底部第 4 个入口可切换为复习", () => {
         const reviewItems = getMobileNavItems("review");
-        expect(reviewItems.map((item) => item.key)).toEqual(["home", "notebooks", "practice", "review", "stats"]);
+        expect(reviewItems.map((item) => item.key)).toEqual(["home", "notebooks", "practice", "review", "stats", "pets"]);
         expect(reviewItems[3].match("/review")).toBe(true);
         expect(reviewItems[3].match("/exams")).toBe(false);
     });

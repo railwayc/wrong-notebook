@@ -39,7 +39,7 @@ function requireNavItem(key: NavKey): NavItem {
     return item;
 }
 
-/** 按个人偏好生成手机底部标签栏；第 4 个入口默认为试卷。 */
+/** 按个人偏好生成手机底部标签栏；宠物入口始终显示。 */
 export function getMobileNavItems(fourth: MobileNavFourth = DEFAULT_MOBILE_NAV_FOURTH): NavItem[] {
     const fourthItem = requireNavItem(fourth);
     return [
@@ -48,6 +48,7 @@ export function getMobileNavItems(fourth: MobileNavFourth = DEFAULT_MOBILE_NAV_F
         requireNavItem("practice"),
         fourthItem,
         requireNavItem("stats"),
+        requireNavItem("pets"),
     ];
 }
 
