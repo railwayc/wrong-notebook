@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="public/icons/icon.png" width="128" height="128" alt="小马错题本应用图标">
+  <img src="public/icons/icon.png" width="128" height="128" alt="PeanutNote 应用图标">
 </p>
 
-# 小马错题本 (PonyNote)
+# PeanutNote
 
 **简体中文** | [English](README.en.md)
 
